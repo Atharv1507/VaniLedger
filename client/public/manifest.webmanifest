@@ -1,0 +1,10 @@
+{
+  "name": "VaniLedger",
+  "short_name": "VaniLedger",
+  "description": "Voice-first order and follow-up copilot for Indian merchants",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F1E3",
+  "theme_color": "#1F5C46",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
