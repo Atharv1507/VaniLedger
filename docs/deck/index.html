@@ -2,217 +2,332 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>VaniLedger · Pitch deck · Wispr Flow Hackathon Round 2</title>
+<title>VaniLedger · Pitch deck</title>
 <link rel="stylesheet" href="../../client/node_modules/@fontsource/calistoga/index.css" />
 <link rel="stylesheet" href="../../client/node_modules/@fontsource-variable/inter/index.css" />
 <style>
   @page { size: 1280px 720px; margin: 0; }
   :root {
-    --paper: #f7f1e3; --card: #fffcf5; --rule: #e2d6bd; --ink: #1d2a24; --ink2: #44514a; --ink3: #66706a;
+    --paper: #f7f1e3; --card: #fffcf5; --rule: #e2d6bd; --rule2: #cdbd9c; --ink: #1d2a24; --ink2: #44514a; --ink3: #66706a;
     --green: #1f5c46; --greensoft: #dcebe2; --saffron: #e8891c; --saffronink: #8f4a00; --saffronsoft: #fde9cc;
-    --red: #b4372b; --margin: #d97a6c; --indigo: #2b3a67; --wa: #1c7c54;
+    --red: #b4372b; --margin: #d97a6c; --indigo: #2b3a67; --indigosoft: #e3e7f3; --wa: #1c7c54; --wasoft: #dff1e6;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #ddd; }
+  html, body { margin: 0; background: #d8d2c4; }
   body { font-family: 'Inter Variable', system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .slide {
-    width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page;
-    background: repeating-linear-gradient(180deg, var(--paper) 0 39px, rgba(205,189,156,.35) 39px 40px);
-    padding: 56px 72px 48px 104px; display: flex; flex-direction: column;
-    margin: 0 auto 24px;
+    width: 1280px; height: 720px; position: relative; overflow: hidden; break-after: page; margin: 0 auto 24px;
+    background: repeating-linear-gradient(180deg, var(--paper) 0 39px, rgba(205,189,156,.32) 39px 40px);
+    padding: 56px 72px 64px 104px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
   }
   .slide::before { content: ''; position: absolute; left: 72px; top: 0; bottom: 0; width: 2px; background: var(--margin); opacity: .7; }
-  .kicker { font-size: 15px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--saffronink); }
-  h1, h2 { font-family: 'Calistoga', Georgia, serif; font-weight: 400; margin: 6px 0 18px; line-height: 1.12; }
-  h1 { font-size: 64px; color: var(--green); }
-  h2 { font-size: 40px; }
-  p, li { font-size: 21px; line-height: 1.5; color: var(--ink2); }
-  ul { margin: 0; padding-left: 24px; }
-  li { margin-bottom: 8px; }
-  li b, p b { color: var(--ink); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 3px rgba(29,42,36,.08); }
-  .card h3 { margin: 0 0 8px; font-size: 20px; color: var(--ink); }
-  .card p, .card li { font-size: 17.5px; }
-  .big { font-family: 'Calistoga', Georgia, serif; font-size: 48px; color: var(--green); line-height: 1; }
-  .big.saffron { color: var(--saffronink); }
-  .stat p { font-size: 17px; margin: 8px 0 0; }
-  .quote { font-family: 'Calistoga', Georgia, serif; font-size: 27px; color: var(--ink); background: var(--card); border-left: 6px solid var(--saffron); padding: 16px 22px; border-radius: 10px; line-height: 1.35; }
-  .foot { position: absolute; bottom: 22px; left: 104px; right: 72px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink3); }
-  table { border-collapse: collapse; width: 100%; font-size: 16.5px; background: var(--card); border-radius: 14px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink2); line-height: 1.4; }
+  .slide.full { grid-template-columns: 1fr; align-items: start; }
+  .kicker { font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--saffronink); margin-bottom: 12px; }
+  h1, h2 { font-family: 'Calistoga', Georgia, serif; font-weight: 400; margin: 0 0 22px; line-height: 1.12; color: var(--ink); text-wrap: balance; }
+  h1 { font-size: 62px; color: var(--green); }
+  h2 { font-size: 42px; }
+  ul.b { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  ul.b li { font-size: 22px; line-height: 1.4; color: var(--ink2); padding-left: 30px; position: relative; }
+  ul.b li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  ul.b li b { color: var(--ink); }
+  sup.c { font-size: 13px; font-weight: 800; color: var(--saffronink); margin-left: 2px; }
+  .foot { position: absolute; left: 104px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink3); }
+  .phones { display: flex; gap: 22px; align-items: center; }
+  .phone { width: 262px; border-radius: 34px; border: 9px solid #121a16; background: #121a16; box-shadow: 0 24px 50px rgba(29,42,36,.28); overflow: hidden; }
+  .phone img { display: block; width: 100%; border-radius: 25px; }
+  .phone.sm { width: 236px; }
+  .phone.tilt-l { transform: rotate(-3deg) translateY(10px); }
+  .phone.tilt-r { transform: rotate(3deg) translateY(-6px); }
+  .cap { text-align: center; font-size: 14px; font-weight: 650; color: var(--ink3); margin-top: 10px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 470px; }
+  .stat { background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 20px 22px; box-shadow: 0 1px 3px rgba(29,42,36,.08); }
+  .stat .n { font-family: 'Calistoga', serif; font-size: 50px; line-height: 1; color: var(--green); }
+  .stat .n.s { color: var(--saffronink); }
+  .stat p { margin: 10px 0 0; font-size: 16px; line-height: 1.4; color: var(--ink2); }
+  .quotes { display: grid; gap: 16px; }
+  .quote { background: var(--card); border: 1px solid var(--rule); border-left: 6px solid var(--wa); border-radius: 16px; padding: 18px 22px; }
+  .quote p { margin: 0; font-family: 'Calistoga', serif; font-size: 24px; line-height: 1.35; color: var(--ink); }
+  .quote span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink3); }
+  .bars { width: 470px; display: grid; gap: 18px; }
+  .bar .lab { display: flex; justify-content: space-between; font-size: 16px; color: var(--ink2); margin-bottom: 6px; }
+  .bar .lab b { font-family: 'Calistoga', serif; font-weight: 400; font-size: 26px; color: var(--ink); }
+  .bar .track { height: 26px; background: var(--rule); border-radius: 13px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 13px; background: var(--green); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 16px; overflow: hidden; font-size: 18px; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink2); line-height: 1.4; }
   th { background: var(--ink); color: #fffcf5; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
   td b { color: var(--ink); }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .step { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; }
-  .step .n { font-family: 'Calistoga', serif; font-size: 34px; color: var(--saffron); }
-  .step h3 { margin: 4px 0 6px; font-size: 19px; }
-  .step p { font-size: 16px; margin: 0; }
-  .pill { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--greensoft); color: var(--green); font-weight: 700; font-size: 15px; margin: 0 6px 6px 0; }
-  .logo { width: 84px; height: 84px; }
-  .title-wrap { margin: auto 0; }
-  .tag { font-size: 28px; color: var(--ink2); margin-top: 8px; }
-  .muted { color: var(--ink3); font-size: 15px; }
+  .circles { position: relative; width: 460px; height: 460px; }
+  .circles div { position: absolute; border-radius: 50%; display: grid; place-items: center; text-align: center; }
+  .c1 { inset: 0; background: var(--greensoft); }
+  .c2 { inset: 100px; background: #b9d8c6; }
+  .c3 { inset: 186px; background: var(--green); color: #fffcf5; }
+  .circles .t { position: absolute; font-size: 15px; line-height: 1.3; color: var(--ink); }
+  .circles b { font-family: 'Calistoga', serif; font-weight: 400; font-size: 30px; display: block; }
+  .econ { width: 460px; display: grid; gap: 18px; }
+  .econ .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; font-size: 17px; color: var(--ink2); }
+  .econ .blk { height: 54px; border-radius: 12px; display: flex; align-items: center; padding: 0 16px; font-family: 'Calistoga', serif; font-size: 24px; color: #fffcf5; }
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .step { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; position: relative; }
+  .step .w { font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--saffronink); }
+  .step h3 { margin: 6px 0 8px; font-size: 22px; }
+  .step p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink2); }
+  .src { columns: 2; column-gap: 40px; font-size: 13.5px; line-height: 1.45; color: var(--ink2); margin: 0; padding-left: 22px; }
+  .src li { margin-bottom: 9px; break-inside: avoid; }
+  .src a { color: var(--green); word-break: break-all; }
+  .asks { display: grid; gap: 14px; margin-top: 8px; }
+  .ask { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 20px; font-size: 20px; color: var(--ink2); line-height: 1.4; }
+  .ask .num { width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fffcf5; display: grid; place-items: center; font-weight: 800; flex: none; }
+  .note { font-size: 14px; color: var(--ink3); margin-top: 18px; }
   @media print { html, body { background: none; } .slide { margin: 0; } }
 </style>
 </head>
 <body>
 
-<!-- 1 · Title -->
+<!-- 1 Title -->
 <section class="slide">
-  <div class="title-wrap">
-    <img class="logo" src="../../client/public/logo.svg" alt="" />
-    <div class="kicker" style="margin-top:18px">Wispr Flow Hackathon · Round 2 prototype</div>
-    <h1 style="font-size:84px;margin-bottom:6px">VaniLedger</h1>
-    <div class="tag">Voice-first order, customer and follow-up copilot for Indian B2B merchants.</div>
-    <p style="margin-top:28px;max-width:900px">After every phone call, the merchant speaks for five seconds. VaniLedger turns it into a structured order, links it with the customer's WhatsApp chat, shows a one-tap confirmation card, and puts the dispatch and the payment follow-up on today's list. <b>No typing, no spreadsheets, and customer data never goes to an AI chatbot.</b></p>
+  <div>
+    <div class="kicker">VaniLedger · voice-first order book for Indian merchants</div>
+    <h1>Speak for five seconds after a call, and your order book updates itself.</h1>
+    <ul class="b">
+      <li>For wholesalers, distributors and contractors who sell over <b>calls and WhatsApp</b></li>
+      <li>Hinglish, Hindi, Marathi, Gujarati, Tamil, Kannada and English, with <b>no typing</b> and no AI chatbot reading your customers' data</li>
+    </ul>
   </div>
-  <div class="foot"><span>Speak once. Your ledger stays in sync.</span><span>Prototype: docker compose up → localhost:3000</span></div>
+  <div><div class="phone"><img src="screens/01-home.png" alt="VaniLedger home screen" /></div><div class="cap">Home: money to collect, today's dispatches, decisions</div></div>
+  <div class="foot"><span>Wispr Flow Hackathon · Round 2</span><span>1</span></div>
 </section>
 
-<!-- 2 · Problem -->
+<!-- 2 Problem -->
 <section class="slide">
-  <div class="kicker">The problem</div>
-  <h2>Deals happen in two places, and neither talks to the other</h2>
-  <div class="grid2">
-    <div>
-      <p>A distributor takes <b>20–40 deals a day</b>. A client negotiates a bulk order on a <b>phone call</b>, then changes the quantity on <b>WhatsApp</b> two hours later. The merchant keeps all of it in their head or on loose paper slips, and enters it at night if at all.</p>
-      <ul style="margin-top:14px">
-        <li><b>Revenue leaks:</b> repeat orders, revised quantities and payment follow-ups slip through the cracks.</li>
-        <li><b>CRMs don't fit:</b> nobody types into a rigid form after 30 back-to-back calls, walking through a noisy godown.</li>
-        <li><b>Credit is the business:</b> most B2B trade runs on udhaar, so a missed reminder is lost cash.</li>
-      </ul>
-    </div>
-    <div style="display:grid;gap:16px;align-content:start">
-      <div class="card stat"><div class="big">87–97%</div><p>of Indian SMB customer interactions happen on WhatsApp</p></div>
-      <div class="card stat"><div class="big">71%</div><p>of Indian MSMEs use a smartphone as their primary business device (India SME Forum &amp; Meta, 2025)</p></div>
-      <div class="card stat"><div class="big saffron">40–60%</div><p>of warm leads and repeat orders slip because phone and WhatsApp threads are never joined up</p></div>
-    </div>
+  <div>
+    <div class="kicker">The problem</div>
+    <h2>India's traders sell over calls and WhatsApp, and keep track in their heads.</h2>
+    <ul class="b">
+      <li>Orders arrive as <b>voice notes and photos of handwritten lists</b>, then get copied into sheets by hand<sup class="c">9</sup></li>
+      <li>A quantity changed on WhatsApp two hours after a call is easy to miss</li>
+      <li>Payment follow-ups depend on <b>memory and loose paper</b></li>
+    </ul>
   </div>
-  <div class="foot"><span>VaniLedger</span><span>Problem</span></div>
+  <div class="stats">
+    <div class="stat"><div class="n">97%</div><p>of surveyed MSMEs use WhatsApp to run their business<sup class="c">2</sup></p></div>
+    <div class="stat"><div class="n">71%</div><p>say a smartphone is their main business device<sup class="c">3</sup></p></div>
+    <div class="stat" style="grid-column: span 2"><div class="n s">₹8.1 lakh crore</div><p>is estimated to be stuck in delayed payments to MSMEs<sup class="c">4</sup></p></div>
+  </div>
+  <div class="foot"><span>Sources: [2] [3] [4] [9]</span><span>2</span></div>
 </section>
 
-<!-- 3 · Solution -->
-<section class="slide">
-  <div class="kicker">The solution</div>
-  <h2>One tap after the call. Five seconds of speech. Done.</h2>
-  <div class="quote">“Ramesh Traders ko 10 box primer bhejna hai Friday tak, aur 5,000 pending hai.”</div>
-  <div class="steps" style="margin-top:22px">
-    <div class="step"><div class="n">1</div><h3>Capture</h3><p>Call ends → prompt to record. One big mic. Hinglish, Hindi, Marathi, Gujarati, Tamil or Kannada.</p></div>
-    <div class="step"><div class="n">2</div><h3>Understand</h3><p>Speech → text with Sarvam or our self-hosted Hinglish-tuned Whisper. Our own code extracts customer, SKU, quantity, date, amount and next step in under 10 ms.</p></div>
-    <div class="step"><div class="n">3</div><h3>Cross-check</h3><p>Finds this morning's WhatsApp quote for the same item: <b>Merge</b> or <b>Keep separate</b>. A high-contrast card shows every field.</p></div>
-    <div class="step"><div class="n">4</div><h3>Act</h3><p>Home screen = today's dispatches, follow-ups and payments, with one-tap call and WhatsApp reminder.</p></div>
+<!-- 3 Market voices -->
+<section class="slide full">
+  <div>
+    <div class="kicker">Market need: what sellers are saying</div>
+    <h2>Sellers say WhatsApp ordering breaks as soon as volume grows.</h2>
+    <div class="quotes" style="max-width: 1000px">
+      <div class="quote"><p>“…obviously breaks down fast once volume goes up or multiple channels are involved at the same time.”</p><span>A seller replying in Shopify Community, Aug 2026<sup class="c">10</sup></span></div>
+      <div class="quote"><p>“…the breaking point often shows up somewhere between 40 and 60 orders a day.” · “that leads to burnout.”</p><span>r/smallbusiness threads on taking orders over WhatsApp, as summarised by Kyte<sup class="c">11</sup></span></div>
+      <div class="quote"><p>“…customer details and new orders are getting lost amidst this flood of messages.”</p><span>Zoho TeamInbox, Mar 2025<sup class="c">8</sup></span></div>
+    </div>
+    <p class="note">Signal of demand: a wave of WhatsApp order tools now targets Indian sellers (e.g. VIKMO<sup class="c">9</sup>). None are voice-first in Indian languages for owners who won't type.</p>
   </div>
-  <p style="margin-top:20px"><b>Trust by design:</b> below 75% confidence it never guesses numbers (“Noisy audio, please repeat”, plus a keypad). Unclear items turn amber with the top 3 matches. “Quantity 15 karo” fixes one field without re-recording.</p>
-  <div class="foot"><span>VaniLedger</span><span>Solution</span></div>
+  <div class="foot"><span>Sources: [8] [9] [10] [11]</span><span>3</span></div>
 </section>
 
-<!-- 4 · Who it is for -->
+<!-- 4 Why voice -->
 <section class="slide">
-  <div class="kicker">Who it is for</div>
-  <h2>Smartphone-first traders running repeat-order, credit-heavy businesses</h2>
-  <div class="grid2">
-    <div>
-      <ul>
-        <li><b>Wholesalers &amp; distributors:</b> paint, hardware, building material, FMCG, pharma, textiles.</li>
-        <li><b>Custom-order retailers:</b> furniture, printing, fabrication.</li>
-        <li><b>Service contractors:</b> painting, interiors, electrical, plumbing.</li>
-        <li>Owners in <b>Tier-1 and Tier-2 cities</b> who speak in code-switched Hinglish or their mother tongue, and live on calls and WhatsApp.</li>
-      </ul>
-      <p style="margin-top:12px"><b>Beachhead:</b> paint &amp; hardware distributors in Madhya Pradesh and Maharashtra. Dense dealer networks, high repeat orders, heavy udhaar.</p>
-    </div>
-    <div style="display:grid;gap:16px;align-content:start">
-      <div class="card stat"><div class="big">10.2 crore</div><p>registered MSMEs in India: 4.23 crore in trading, 3.97 crore in services (Ministry of MSME)</p></div>
-      <div class="card stat"><div class="big">1.5–2 crore</div><p>smartphone-first traders and distributors: our addressable users</p></div>
-      <div class="card stat"><div class="big saffron">6 languages</div><p>at launch: English, Hindi, Marathi, Gujarati, Tamil, Kannada (+ Hinglish everywhere)</p></div>
-    </div>
+  <div>
+    <div class="kicker">Why voice, why now</div>
+    <h2>India already talks to the internet, in its own languages.</h2>
+    <ul class="b">
+      <li><b>57%</b> of urban internet users prefer content in Indic languages<sup class="c">5</sup></li>
+      <li>WhatsApp carries <b>7 billion voice messages a day</b> worldwide<sup class="c">6</sup></li>
+      <li>A merchant on 30 calls a day won't fill a form, but will talk for 5 seconds</li>
+    </ul>
   </div>
-  <div class="foot"><span>VaniLedger</span><span>Users &amp; market</span></div>
+  <div class="bars">
+    <div class="bar"><div class="lab"><span>Active internet users, India 2024</span><b>886 M</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+    <div class="bar"><div class="lab"><span>…who went online in Indic languages (98%)</span><b>870 M</b></div><div class="track"><div class="fill" style="width:98%; background: var(--wa)"></div></div></div>
+    <div class="bar"><div class="lab"><span>…who use voice commands (1 in 5)</span><b>~140 M</b></div><div class="track"><div class="fill" style="width:16%; background: var(--saffron)"></div></div></div>
+    <p class="note" style="margin-top:0">IAMAI &amp; Kantar, Internet in India 2024<sup class="c">5</sup></p>
+  </div>
+  <div class="foot"><span>Sources: [5] [6]</span><span>4</span></div>
 </section>
 
-<!-- 5 · How it works / privacy -->
+<!-- 5 Solution -->
 <section class="slide">
-  <div class="kicker">Why it works without an LLM</div>
-  <h2>Private by architecture, cheap by design</h2>
-  <div class="grid3">
-    <div class="card"><h3>Closed vocabulary → reliable code</h3><p>The parser only has to recognise <b>this merchant's</b> customers and catalog, plus per-language words for numbers, units, dates and money. One offset table romanises Devanagari, Gujarati, Tamil and Kannada. Fuzzy and sound-alike matching handles accents (“tredars” = Traders).</p></div>
-    <div class="card"><h3>DPDP Act 2023 friendly</h3><p>Customer names, numbers and dues never leave our server; only the short voice clip goes to the speech engine. Audio is deleted immediately; only text and order fields are kept. WhatsApp is read <b>only for customers the merchant added</b>. Export and per-customer erasure are built in.</p></div>
-    <div class="card"><h3>Near-zero marginal cost</h3><p>Sarvam speech-to-text costs about ₹0.49 per minute: a 10-second note is under 10 paise, so 30 notes a day costs about ₹75 a month. The self-hosted Whisper fallback costs nothing per note. No LLM bills at all.</p></div>
+  <div>
+    <div class="kicker">The solution</div>
+    <h2>One tap, five seconds of Hinglish, and the order is ready to confirm.</h2>
+    <ul class="b">
+      <li>“Ramesh ko 10 box primer Friday tak, 5,000 pending”</li>
+      <li>Gives back the <b>customer, item, quantity, date and amount</b>, each with a confidence score</li>
+      <li>Links it to this morning's WhatsApp quote, and <b>nothing saves</b> until Confirm</li>
+    </ul>
   </div>
-  <p style="margin-top:22px">The catalog CSV with nicknames (<i>chota primer, bada roller, tarpin</i>) teaches the app each merchant's slang. Duplicate contacts merge by phone number; look-alike names ask <b>Same person?</b></p>
-  <div class="foot"><span>VaniLedger</span><span>Architecture &amp; privacy</span></div>
+  <div class="phones">
+    <div><div class="phone sm tilt-l"><img src="screens/03-capture-start.png" alt="Record a voice note" /></div><div class="cap">Tap and speak</div></div>
+    <div><div class="phone sm tilt-r"><img src="screens/04-capture-merge.png" alt="Confirmation card with WhatsApp link" /></div><div class="cap">Check, link, confirm</div></div>
+  </div>
+  <div class="foot"><span>Understood in under 10 ms by our own rules, not an LLM</span><span>5</span></div>
 </section>
 
-<!-- 6 · Dependencies -->
+<!-- 6 Real-world orders -->
 <section class="slide">
-  <div class="kicker">What it depends on</div>
-  <h2>Every dependency has a fallback</h2>
-  <table>
-    <tr><th style="width:22%">Dependency</th><th style="width:33%">What we use</th><th>If it gets costly or stops working</th></tr>
-    <tr><td><b>Speech-to-text</b></td><td><b>Sarvam Saaras v4</b> (Indian speech AI, ~₹0.49/min, code-mixed Hinglish) with our customer/product names as key terms. Keyless backup: self-hosted open-source <b>whisper.cpp</b> with a Hinglish-tuned model (Hindi2Hinglish-Swift, 60 MB, ~1.5 s per note).</td><td>If Sarvam gets costly or goes down, the app switches automatically to self-hosted Whisper (no per-use cost). Later: Android's <b>on-device</b> recognizer or AI4Bharat IndicConformer. If speech fails entirely: type the note or use the keypad; the rest of the app keeps working.</td></tr>
-    <tr><td><b>Data extraction</b></td><td>Our own rule-based parser. No LLM.</td><td>Nothing external to fail. Accuracy grows with each merchant's catalog nicknames and language word lists.</td></tr>
-    <tr><td><b>WhatsApp</b></td><td>WhatsApp Business Cloud API webhook (prototype accepts the same payload). Reminders via wa.me links.</td><td>If Meta pricing or policy tightens: reminders already go through free wa.me deep links the merchant taps to send. Inbound logging can fall back to share-to-app or an Android notification listener.</td></tr>
-    <tr><td><b>Phone platform</b></td><td>Android call-log trigger for the post-call prompt; Contact Picker for import.</td><td>If an OEM blocks call-log access: a persistent “Record note” notification and the big in-app mic. CSV/vCard import for contacts.</td></tr>
-    <tr><td><b>Hosting</b></td><td>One small VM: Node + SQLite + Whisper in Docker.</td><td>Portable to any cloud or on-premise box; SQLite → Postgres when we scale.</td></tr>
-  </table>
-  <div class="foot"><span>VaniLedger</span><span>Dependencies &amp; risk</span></div>
+  <div>
+    <div class="kicker">Built for how traders really order</div>
+    <h2>Long lists and new items are understood, not rejected.</h2>
+    <ul class="b">
+      <li>WhatsApp lists and “aur”-joined notes become <b>one order with many items</b></li>
+      <li>Trade words like <b>katta, bori, peti, gaddi, darjan</b> are read as units, following GST quantity codes</li>
+      <li>An item not in the catalog is flagged, then <b>added automatically</b> once you confirm</li>
+    </ul>
+  </div>
+  <div class="phones">
+    <div><div class="phone sm"><img src="screens/06-capture-multi.png" alt="Voice note with three items" /></div><div class="cap">Voice: 3 items, one new</div></div>
+    <div><div class="phone sm"><img src="screens/08-decisions-list.png" alt="WhatsApp list decision" /></div><div class="cap">WhatsApp list: tap the right putty</div></div>
+  </div>
+  <div class="foot"><span>VaniLedger prototype screenshots</span><span>6</span></div>
 </section>
 
-<!-- 7 · Launch plan -->
+<!-- 7 Trust -->
 <section class="slide">
-  <div class="kicker">Launch plan</div>
-  <h2>Reach the first 1,000 merchants through the networks they already trust</h2>
-  <div class="grid2">
-    <div>
-      <ul>
-        <li><b>Month 0–2 · Beachhead:</b> 50 paint &amp; hardware distributors in Indore and Pune, onboarded in person at their shops. Weekly visits to tune word lists and catalogs.</li>
-        <li><b>Month 2–4 · Dealer networks:</b> demo at paint-company dealer meets and distributor associations; one distributor brings their retailers.</li>
-        <li><b>Built-in virality:</b> every WhatsApp reminder ends “sent via VaniLedger”; customers who receive them are traders too.</li>
-        <li><b>Partners:</b> accountants / CAs and Tally resellers who already serve these merchants.</li>
-        <li><b>Month 4+ · Expand:</b> FMCG, pharma and textile distributors; more languages (Telugu, Bengali, Punjabi).</li>
-      </ul>
-    </div>
-    <div style="display:grid;gap:14px;align-content:start">
-      <div class="card"><h3>Pricing (planned)</h3><p>Free: 50 voice notes / month. <b>₹299 / month</b>: unlimited notes, WhatsApp sync, reminders. ₹799 for multi-user teams.</p></div>
-      <div class="card"><h3>Success metrics</h3><ul style="padding-left:20px"><li>40%+ week-4 retention</li><li>5+ voice-logged orders a day per active merchant</li><li>70%+ notes confirmed with zero edits</li><li>25–30% fewer missed follow-ups, 15–20% faster collection</li></ul></div>
-    </div>
+  <div>
+    <div class="kicker">Trust: it never guesses</div>
+    <h2>When unsure, it asks; when a customer changes an order, it waits for your OK.</h2>
+    <ul class="b">
+      <li>“30 bag ki jagah 25” shows as <b>30 → 25</b> on the right open order</li>
+      <li>Noisy market audio: numbers are <b>withheld, not guessed</b></li>
+      <li>“Apex ka rate?” becomes a follow-up with the <b>reply already priced</b></li>
+    </ul>
   </div>
-  <div class="foot"><span>VaniLedger</span><span>Go-to-market</span></div>
+  <div class="phones">
+    <div><div class="phone sm"><img src="screens/07-decisions-change.png" alt="Change decision 30 to 25" /></div><div class="cap">Decisions inbox</div></div>
+    <div><div class="phone sm"><img src="screens/02-home-followups.png" alt="Rate follow-up with ready reply" /></div><div class="cap">Ready-to-send rate reply</div></div>
+  </div>
+  <div class="foot"><span>VaniLedger prototype screenshots</span><span>7</span></div>
 </section>
 
-<!-- 8 · Status -->
+<!-- 8 Dependencies -->
+<section class="slide full">
+  <div>
+    <div class="kicker">What it depends on</div>
+    <h2>It keeps working even if every paid service disappears.</h2>
+    <table>
+      <tr><th style="width:20%">Dependency</th><th style="width:40%">What we use</th><th>If it gets costly or stops</th></tr>
+      <tr><td><b>Speech-to-text</b></td><td>Self-hosted Hinglish Whisper (Apache-2.0): ~1.2 s per note, error rate <b>39% vs 107%</b> for base Whisper<sup class="c">13</sup>. Optional Sarvam at ₹0.49/min<sup class="c">12</sup></td><td>Falls back automatically to the self-hosted model, which has no per-use cost; typing and keypad always work</td></tr>
+      <tr><td><b>Understanding</b></td><td>Our own rules: transliteration, word lists, fuzzy matching. <b>No LLM</b></td><td>Nothing external to fail; no AI bill as volume grows</td></tr>
+      <tr><td><b>WhatsApp</b></td><td>Business Cloud API webhook (same payload in the demo)</td><td>Replies and reminders already use free <b>wa.me</b> links</td></tr>
+      <tr><td><b>Data &amp; privacy</b></td><td>SQLite on our server; audio is never stored</td><td>Customer data never goes to an AI vendor, which suits India's DPDP Act</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Sources: [12] [13]</span><span>8</span></div>
+</section>
+
+<!-- 9 Market -->
 <section class="slide">
-  <div class="kicker">Prototype today → finale</div>
-  <h2>What works now, and what we build next</h2>
-  <div class="grid2">
-    <div class="card">
-      <h3>Working in this prototype</h3>
-      <ul style="padding-left:20px">
-        <li>Voice note → Sarvam / self-hosted Whisper → structured order, in 6 languages + Hinglish</li>
-        <li>Confirmation card with per-field confidence and partial voice edits</li>
-        <li>WhatsApp merge card; webhook that ignores non-customers</li>
-        <li>Noisy-audio guard, amber SKU picker, keypad fallback</li>
-        <li>Contacts import with duplicate merge; optional catalog CSV</li>
-        <li>Home queues: dispatch, follow-ups, payments + wa.me reminders</li>
-        <li>Split customer timeline; export &amp; erase data</li>
-        <li>One-command Docker start, no keys needed</li>
-      </ul>
+  <div>
+    <div class="kicker">Who it's for, and how many</div>
+    <h2>7.28 crore registered MSMEs, and most of them run on a phone.</h2>
+    <ul class="b">
+      <li><b>Beachhead:</b> paint, hardware and building-material distributors in Tier-1 and Tier-2 cities</li>
+      <li>Then FMCG, pharma and textile distributors; contractors</li>
+      <li>India also has <b>65M+ SMBs</b>, and only ~5M sell online<sup class="c">7</sup></li>
+    </ul>
+  </div>
+  <div class="circles">
+    <div class="c1"></div><div class="c2"></div><div class="c3"><span style="font-size:13px">SOM<b style="font-size:24px">1 lakh</b>in 3 years</span></div>
+    <span class="t" style="top:18px; left:0; right:0; text-align:center">TAM <b>7.28 crore</b> Udyam MSMEs<sup class="c">1</sup></span>
+    <span class="t" style="top:112px; left:0; right:0; text-align:center">SAM <b>~5.2 crore</b> phone-first (71%)<sup class="c">3</sup></span>
+  </div>
+  <div class="foot"><span>Sources: [1] [3] [7] · SAM = 71% × 7.28 crore (our estimate)</span><span>9</span></div>
+</section>
+
+<!-- 10 Business model -->
+<section class="slide">
+  <div>
+    <div class="kicker">Business model</div>
+    <h2>₹299 a month, with speech costing at most ₹75 per merchant.</h2>
+    <ul class="b">
+      <li><b>Free:</b> 50 voice notes a month · <b>Pro:</b> ₹299/month, unlimited notes and WhatsApp sync</li>
+      <li>Worst case on Sarvam: 900 notes × 10 s ≈ 150 min × ₹0.49 ≈ <b>₹74</b><sup class="c">12</sup></li>
+      <li>1 lakh Pro merchants ≈ <b>₹36 crore ARR</b></li>
+    </ul>
+  </div>
+  <div class="econ">
+    <div class="row"><span>Pro price / month</span><div class="blk" style="width:100%; background: var(--green)">₹299</div></div>
+    <div class="row"><span>Speech, Sarvam (worst case)</span><div class="blk" style="width:25%; background: var(--saffron)">₹74</div></div>
+    <div class="row"><span>Speech, self-hosted</span><div class="blk" style="width:12%; min-width:72px; background: var(--wa)">≈₹0</div></div>
+    <p class="note" style="margin:0">Pricing is planned and not yet tested; 30 notes/day × 30 days</p>
+  </div>
+  <div class="foot"><span>Source: [12]</span><span>10</span></div>
+</section>
+
+<!-- 11 Traction -->
+<section class="slide">
+  <div>
+    <div class="kicker">Traction (prototype)</div>
+    <h2>A working prototype that understands Hinglish and 6 languages.</h2>
+    <ul class="b">
+      <li><b>42 automated tests</b> across English, Hindi, Marathi, Gujarati, Tamil, Kannada</li>
+      <li>Order understood in <b>under 10 ms</b>; speech in <b>~1.2 s</b> on a laptop CPU</li>
+      <li>One-command Docker start, <b>no API keys</b>; every customer gets a profile and a timeline</li>
+    </ul>
+  </div>
+  <div><div class="phone"><img src="screens/10-profile.png" alt="Customer profile" /></div><div class="cap">Customer profile, auto-created from contacts</div></div>
+  <div class="foot"><span>Measured on the submitted prototype</span><span>11</span></div>
+</section>
+
+<!-- 12 GTM -->
+<section class="slide full">
+  <div>
+    <div class="kicker">Go-to-market</div>
+    <h2>Win one trade in one city, then spread through dealer networks.</h2>
+    <div class="timeline">
+      <div class="step"><div class="w">Months 0–2</div><h3>Beachhead</h3><p>50 paint &amp; hardware distributors in Indore and Pune, onboarded in person; tune word lists to their catalogs.</p></div>
+      <div class="step"><div class="w">Months 2–4</div><h3>Dealer networks</h3><p>Paint-company dealer meets and trade associations; each distributor brings their retailers.</p></div>
+      <div class="step"><div class="w">Months 4+</div><h3>New trades</h3><p>FMCG, pharma, textiles; Telugu, Bengali, Punjabi; accountants and Tally partners as a channel.</p></div>
     </div>
-    <div class="card">
-      <h3>Finale build</h3>
-      <ul style="padding-left:20px">
-        <li>Native Android app with real call-log trigger and notification prompt</li>
-        <li>On-device speech for offline use in godowns</li>
-        <li>Live WhatsApp Business webhook + 15-minute rolling sync</li>
-        <li>Several items in one note (“10 box primer aur 5 bucket tractor”)</li>
-        <li>AI4Bharat IndicConformer as a higher-accuracy Indic speech option</li>
-        <li>Pilot with 10 real distributors and their actual catalogs</li>
-      </ul>
-      <p class="muted" style="margin-top:10px">Stack: React + Vite (JSX) · Node.js + Express (MVC) · SQLite · Sarvam Saaras v4 · whisper.cpp · Docker</p>
+    <p style="font-size:20px; color: var(--ink2); margin-top: 28px">Built-in growth: every WhatsApp reminder ends with <b>“sent via VaniLedger”</b>, and the customers who receive it are traders too.</p>
+  </div>
+  <div class="foot"><span>Launch plan</span><span>12</span></div>
+</section>
+
+<!-- 13 Ask -->
+<section class="slide">
+  <div>
+    <div class="kicker">The ask</div>
+    <h2>Advance VaniLedger to the finale, and we'll prove it with 10 real distributors.</h2>
+    <div class="asks">
+      <div class="ask"><span class="num">1</span><span><b>Finale build:</b> native Android app with call-log trigger and on-device speech</span></div>
+      <div class="ask"><span class="num">2</span><span><b>Live WhatsApp</b> Business webhook with 15-minute rolling sync</span></div>
+      <div class="ask"><span class="num">3</span><span><b>Pilot:</b> 10 distributors. Target 40%+ week-4 retention and 5+ voice orders a day each</span></div>
     </div>
   </div>
-  <div class="foot"><span>VaniLedger · Speak once. Your ledger stays in sync.</span><span>Thank you</span></div>
+  <div><div class="phone sm"><img src="screens/12-activity.png" alt="Activity feed" /></div><div class="cap">Speak once. Your ledger stays in sync.</div></div>
+  <div class="foot"><span>VaniLedger</span><span>13</span></div>
+</section>
+
+<!-- 14 Sources -->
+<section class="slide full">
+  <div>
+    <div class="kicker">Sources</div>
+    <h2 style="font-size:32px; margin-bottom:16px">Every figure in this deck was checked against the page cited below.</h2>
+    <ol class="src">
+      <li>KNN India, “Over 7.28 Cr MSMEs Registered On Udyam Portal Since 2020: MoS”, 15 Dec 2025. <a>knnindia.co.in/news/newsdetails/msme/over-728-cr-msmes-registered-on-udyam-portal-since-2020-mos</a></li>
+      <li>PayNearby MSME Digital Index 2024 (10,000+ MSMEs), via Entrepreneur India, 26 Jun 2024. <a>india.entrepreneur.com/news-and-trends/whatsapp-and-whatsapp-business-dominate-msme-landscape-with/476232</a></li>
+      <li>PayNearby MSME Digital Index 2025 (10,000 respondents), via Storyboard18, 25 Jun 2025. <a>storyboard18.com/digital/bharats-digital-backbone-strengthens-73-msmes-report-higher-income-via-smartphones-and-upi-71838.htm</a></li>
+      <li>Business Today, white paper by Women's Collective Forum &amp; National Law University, 27 Feb 2026. <a>businesstoday.in/industry/story/rs-81-lakh-crore-stuck-in-dues-msme-growth-hinges-on-dispute-reform-warns-white-paper-518307-2026-02-27</a></li>
+      <li>IAMAI &amp; Kantar, “Internet in India 2024”. <a>iamai.in/sites/default/files/research/Kantar_%20IAMAI%20report_2024_.pdf</a></li>
+      <li>TechCrunch, “People are sending 7 billion voice messages on WhatsApp every day”, 30 Mar 2022. <a>techcrunch.com/2022/03/30/people-are-sending-7-billion-voice-messages-on-whatsapp-every-day</a></li>
+      <li>TechCrunch, citing a Meta &amp; Bain &amp; Company report, 12 Sep 2024. <a>techcrunch.com/2024/09/12/whatsapp-brings-meta-verified-customized-messages-to-small-businesses-in-india</a></li>
+      <li>Zoho TeamInbox, “Why (just) WhatsApp is insufficient to grow your business”, 20 Mar 2025. <a>zoho.com/teaminbox/articles/why-whatsapp-isnt-enough-for-businesses.html</a></li>
+      <li>VIKMO, WhatsApp order management for Indian businesses (vendor page), 2026. <a>vikmo.app/whatsapp-order-management-software</a></li>
+      <li>Shopify Community, “Is anyone else managing orders through WhatsApp?”, seller reply, 11 Aug 2026. <a>community.shopify.com/t/is-anyone-else-managing-orders-through-whatsapp-heres-what-were-seeing-from-sellers/664835</a></li>
+      <li>Kyte, “From WhatsApp to Payment”, summarising r/smallbusiness threads 1tb7yyf and 1s53txb. <a>kyteapp.com/post/from-whatsapp-to-payment</a></li>
+      <li>Sarvam AI API pricing: speech-to-text ₹0.49/min, pay-as-you-go. <a>sarvam.ai/api-pricing</a></li>
+      <li>Oriserve, Whisper-Hindi2Hinglish-Swift model card (Apache-2.0): WER 38.65 vs 106.79 for Whisper Base on Common Voice. <a>huggingface.co/Oriserve/Whisper-Hindi2Hinglish-Swift</a></li>
+    </ol>
+  </div>
+  <div class="foot"><span>Screenshots: VaniLedger prototype (docs/deck/screens)</span><span>14</span></div>
 </section>
 
 </body>
