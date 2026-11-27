@@ -1,0 +1,33 @@
+// Tamil (script → transliterated by offset table, plus common Roman spellings)
+export default {
+  code: 'ta',
+  numbers: {
+    onru: 1, ondru: 1, onnu: 1, oru: 1, irantu: 2, irandu: 2, rendu: 2, rentu: 2, munru: 3,
+    moondru: 3, moonu: 3, muunru: 3, nanku: 4, naangu: 4, naanku: 4, naalu: 4, aintu: 5,
+    ainthu: 5, anju: 5, aaru: 6, aru: 6, ezhu: 7, elu: 7, ettu: 8, onpatu: 9, onbathu: 9,
+    ombodhu: 9, pattu: 10, pathu: 10, paththu: 10, irupatu: 20, irubathu: 20, iruvathu: 20,
+    muppatu: 30, muppathu: 30, aimpatu: 50, aimbathu: 50, arai: 0.5,
+  },
+  multipliers: { nuru: 100, nooru: 100, nuuru: 100, aayiram: 1000, ayiram: 1000, latcham: 100000, laksham: 100000, latsam: 100000 },
+  units: { box: ['petti', 'peti', 'tappa', 'tappaa', 'dabba', 'paakks'], bag: ['muuttai', 'moottai', 'mutai', 'pai'], bucket: ['vaali', 'vaalli', 'bakket'], kg: ['kilo'], litre: ['littar', 'litar'], piece: ['ennam'] },
+  today: ['inru', 'indru', 'innaikku', 'innikki', 'innaiku'],
+  tomorrow: ['naalai', 'nalai', 'naalaikku', 'naalaiku', 'naale'],
+  dayAfter: ['marunaal', 'marunal', 'naalanniku', 'naalanaikku'],
+  nextWeek: [['atutta', 'vaaram'], ['adutha', 'vaaram'], ['adutta', 'vaaram']],
+  weekdays: {
+    0: ['naayiru', 'nayiru', 'gnayiru', 'nyayiru'], 1: ['tinkal', 'thingal', 'thinkal'],
+    2: ['sevvaay', 'sevvai', 'chevvai'], 3: ['putan', 'budhan', 'puthan'],
+    4: ['viyaazhan', 'viyazhan', 'vyazhan'], 5: ['velli', 'vellikizhamai'], 6: ['sani', 'chani'],
+  },
+  months: {},
+  dayOfMonth: ['teti', 'thethi', 'tethi', 'thedhi'],
+  inDays: ['naal', 'naalil', 'naatkal'],
+  intents: { dispatch: ['anuppu', 'anuppunga', 'anuppanum', 'anupu', 'kotu', 'kodu', 'kudu', 'delivery', 'supply'], collect: ['vasuul', 'vasool', 'vaangu', 'vaanganum', 'vangu'], followup: ['phone', 'call', 'kuuppitu', 'kooppidu', 'pannu', 'pesu', 'nyaabagam'], quote: ['vilai', 'rate', 'vilaipatti'] },
+  pending: ['paakki', 'baaki', 'baki', 'pakki', 'nilluvai', 'kadan', 'pending'],
+  received: ['vantatu', 'vanthathu', 'kututtaar', 'koduthaar', 'katti', 'advance'],
+  currency: ['rupaay', 'ruupaay', 'rubai', 'rupai', 'roobai'],
+  honorifics: ['anna', 'annan', 'akka', 'sir', 'saar', 'avarkal', 'thambi', 'tambi', 'aiya', 'ayya'],
+  stopwords: ['kku', 'ku', 'ukku', 'oda', 'ootu', 'um', 'mattum', 'innum', 'atu', 'athu', 'itu', 'ithu', 'irukku', 'irukkiratu', 'vaarai', 'varai', 'kul', 'kulla', 'enna', 'avar', 'avarukku', 'ennoda', 'en', 'oru', 'matrum', 'pinnar', 'aaga', 'aana', 'than', 'thaan', 'ae', 'pola'],
+  fields: { qty: ['alavu', 'ennikkai', 'ennam'], date: ['teti', 'thethi', 'naal'], amount: ['tokai', 'thogai', 'paakki', 'panam'], product: ['porul', 'saamaan'], customer: ['vaatikkaiyaalar', 'peyar', 'per', 'customer'] },
+  correction: ['maattu', 'maathu', 'maatru', 'maatri', 'illai', 'illa', 'pannu'],
+};

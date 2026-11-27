@@ -1,0 +1,28 @@
+// Gujarati (script → transliterated, plus common Roman spellings)
+export default {
+  code: 'gu',
+  numbers: {
+    ek: 1, be: 2, tran: 3, traN: 3, char: 4, chaar: 4, panch: 5, paanch: 5, chha: 6, chh: 6,
+    saat: 7, sat: 7, aath: 8, nav: 9, das: 10, agiyar: 11, agiyaar: 11, bar: 12, baar: 12,
+    pandar: 15, pandar: 15, vees: 20, viis: 20, pachchis: 25, trees: 30, triis: 30, chalis: 40,
+    pachaas: 50, pachas: 50, dodh: 1.5, adhi: 2.5, adhii: 2.5,
+  },
+  multipliers: { so: 100, hajar: 1000, hajaar: 1000, lakh: 100000, laakh: 100000 },
+  units: { box: ['dabba', 'dabbo', 'dabbaa', 'peti', 'petii', 'boks'], bag: ['thelo', 'thelii', 'theli', 'guni', 'gunii', 'kothlo'], bucket: ['dol', 'baldi', 'baalti'], piece: ['nang', 'nag'] },
+  today: ['aaje', 'aaj'],
+  tomorrow: ['kaale', 'kale', 'kal'],
+  dayAfter: ['parmdivse', 'parmdi', 'parmadivase', 'parmadivse', 'parmudivse'],
+  nextWeek: [['aavta', 'athvadiye'], ['aavtaa', 'athvaadiye'], ['aavte', 'athvaadiye']],
+  weekdays: { 0: ['ravivar', 'ravivaar'], 1: ['somvar', 'somvaar'], 2: ['mangalvar', 'mangalvaar'], 3: ['budhvar', 'budhvaar'], 4: ['guruvar', 'guruvaar'], 5: ['shukravar', 'shukravaar'], 6: ['shanivar', 'shanivaar'] },
+  months: {},
+  dayOfMonth: ['tarikh', 'taariikh', 'taarikh'],
+  inDays: ['divas', 'divase'],
+  intents: { dispatch: ['mokal', 'mokalvu', 'mokalvaanu', 'mokalvaanaa', 'mokalvana', 'mokalo', 'mokli', 'aapvanu', 'aapvaanaa', 'pahonchaad'], collect: ['ugharani', 'ugharaanii', 'levana', 'levaanaa', 'vasuli'], followup: ['phone', 'phon', 'call', 'yaad', 'vaat'], quote: ['bhav', 'bhaav', 'kimat', 'kimmat'] },
+  pending: ['baki', 'baakii', 'baaki', 'udhar', 'udhaar', 'levana', 'levaanaa'],
+  received: ['malya', 'malyaa', 'jama', 'jamaa', 'aapya', 'aapyaa', 'aavya', 'aavyaa'],
+  currency: ['rupiya', 'rupiyaa', 'rupaya'],
+  honorifics: ['bhai', 'bhaaii', 'ben', 'bhen', 'kaka', 'kaakaa', 'sheth', 'shet', 'saheb', 'motabhai'],
+  stopwords: ['ne', 'nu', 'ni', 'na', 'no', 'naa', 'nuu', 'nii', 'maate', 'mate', 'thi', 'chhe', 'che', 'chhee', 'ane', 'pan', 'sudhi', 'sudhii', 'karo', 'kar', 'karvu', 'karvaanu', 'e', 'te', 'aa', 'ma', 'maa', 'par', 'pas', 'paase', 'hatu', 'hatuu', 'hashe', 'tamaare', 'amaare'],
+  fields: { qty: ['sankhya', 'sankhyaa', 'jattho', 'pramaan', 'nang'], date: ['tarikh', 'taariikh', 'divas'], amount: ['rakam', 'baki', 'baakii', 'paisa'], product: ['maal', 'vastu', 'saamaan'], customer: ['grahak', 'graahak', 'naam', 'paarti'] },
+  correction: ['karo', 'badlo', 'badalo', 'nahi', 'nahii', 'badle'],
+};

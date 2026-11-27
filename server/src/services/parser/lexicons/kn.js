@@ -1,0 +1,31 @@
+// Kannada (script → transliterated by offset table, plus common Roman spellings)
+export default {
+  code: 'kn',
+  numbers: {
+    ondu: 1, eradu: 2, yeradu: 2, muru: 3, mooru: 3, muuru: 3, nalku: 4, naalku: 4, aidu: 5,
+    aaidu: 5, aaru: 6, elu: 7, yelu: 7, entu: 8, ombattu: 9, hattu: 10, ippattu: 20, muvattu: 30,
+    mooovattu: 30, nalavattu: 40, aivattu: 50, ardha: 0.5,
+  },
+  multipliers: { nuru: 100, nooru: 100, nuuru: 100, saavira: 1000, savira: 1000, laksha: 100000, lakshaa: 100000 },
+  units: { box: ['pettige', 'petige', 'dabba', 'baaks', 'baks'], bag: ['chiila', 'cheela', 'chila', 'muute', 'mute'], bucket: ['bakket', 'baket'], kg: ['keji', 'kilo'], litre: ['litar', 'liitar'], piece: ['tunda'] },
+  today: ['indu', 'ivattu', 'ivattu'],
+  tomorrow: ['naale', 'nale', 'naaLe'],
+  dayAfter: ['naadiddu', 'nadidu', 'naadidu'],
+  nextWeek: [['mundina', 'vaara'], ['mundina', 'vaaraa']],
+  weekdays: {
+    0: ['bhaanuvaara', 'bhanuvara', 'ravivaara', 'ravivara'], 1: ['somavaara', 'somavara', 'somvara'],
+    2: ['mangalavaara', 'mangalavara'], 3: ['budhavaara', 'budhavara'], 4: ['guruvaara', 'guruvara'],
+    5: ['shukravaara', 'shukravara'], 6: ['shanivaara', 'shanivara'],
+  },
+  months: {},
+  dayOfMonth: ['dinaanka', 'dinanka', 'tariku', 'taarikhu'],
+  inDays: ['dina', 'dinadalli'],
+  intents: { dispatch: ['kalisu', 'kalisi', 'kalisbeku', 'kaluhisu', 'kodi', 'kodu', 'delivery', 'supply'], collect: ['vasuli', 'vasooli', 'tegedukolli', 'thegoli'], followup: ['phone', 'call', 'maadi', 'madi', 'nenapisu', 'maatanaadu'], quote: ['bele', 'rate', 'dara'] },
+  pending: ['baaki', 'baki', 'saala', 'baakii', 'pending'],
+  received: ['bantu', 'bandide', 'kottaru', 'kottiddare', 'jama', 'advance'],
+  currency: ['rupaayi', 'rupayi', 'rupai', 'rupaay'],
+  honorifics: ['avaru', 'avarige', 'anna', 'akka', 'saar', 'sir', 'appa', 'gowdre'],
+  stopwords: ['ge', 'ige', 'ke', 'kke', 'avarige', 'mattu', 'haagu', 'alli', 'inda', 'du', 'na', 'nu', 'annu', 'ide', 'beku', 'olage', 'tanaka', 'varege', 'ee', 'aa', 'adu', 'idu', 'avara'],
+  fields: { qty: ['pramana', 'pramaana', 'sankhye'], date: ['dinaanka', 'dina', 'tariku'], amount: ['motta', 'mottha', 'baaki', 'hana'], product: ['saamaanu', 'vastu', 'product'], customer: ['grahaka', 'hesaru', 'customer'] },
+  correction: ['maadi', 'madi', 'badalisi', 'badalayisi', 'alla', 'illa'],
+};
