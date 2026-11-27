@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/data
+**/*.db*
+.git
+.claude
+.env
+docs
+*.pdf
+.DS_Store
+whisper
