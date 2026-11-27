@@ -1,0 +1,61 @@
+/* VaniLedger design tokens — "modern khata": a digital bahi-khata.
+   Warm paper, ink-green ledger, saffron for attention, red margin rule. */
+:root {
+  /* surfaces */
+  --paper: #f7f1e3;
+  --paper-sunk: #efe6d2;
+  --card: #fffcf5;
+  --card-raised: #ffffff;
+  --rule: #e2d6bd;           /* ledger lines */
+  --rule-strong: #cdbd9c;
+  --margin-red: #d97a6c;     /* the khata margin line */
+
+  /* ink */
+  --ink: #1d2a24;
+  --ink-2: #44514a;
+  --ink-3: #66706a;          /* 4.6:1 on paper */
+  --on-dark: #fffcf5;
+
+  /* brand + semantic */
+  --green: #1f5c46;
+  --green-press: #174836;
+  --green-soft: #dcebe2;
+  --indigo: #2b3a67;         /* calls & voice-note lane */
+  --indigo-soft: #e3e7f3;
+  --wa: #1c7c54;             /* WhatsApp lane */
+  --wa-soft: #dff1e6;
+  --saffron: #e8891c;
+  --saffron-ink: #8f4a00;    /* saffron text on paper, 6.1:1 */
+  --saffron-soft: #fde9cc;
+  --amber-line: #e0a23a;
+  --red: #b4372b;
+  --red-soft: #f8e0dc;
+
+  /* type */
+  --font-display: 'Calistoga', 'Noto Sans Devanagari', Georgia, serif;
+  --font-body: 'Inter Variable', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'Noto Sans Tamil', 'Noto Sans Kannada', system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.5rem;
+
+  /* spacing (4pt rhythm) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+
+  /* shape + depth */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+  --shadow-1: 0 1px 0 rgba(29, 42, 36, 0.06), 0 1px 3px rgba(29, 42, 36, 0.08);
+  --shadow-2: 0 2px 0 rgba(29, 42, 36, 0.05), 0 8px 24px rgba(29, 42, 36, 0.12);
+  --shadow-3: 0 24px 60px rgba(29, 42, 36, 0.28);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --t-fast: 120ms; --t-med: 220ms; --t-slow: 360ms;
+
+  /* layers */
+  --z-nav: 20; --z-sheet: 40; --z-overlay: 60; --z-toast: 80;
+}
