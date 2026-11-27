@@ -1,0 +1,31 @@
+sku,name,brand,unit,price,aliases
+AP-PRM-1L,Asian Paints Wall Primer 1L,Asian Paints,box,1850,chota primer|primer ek litre|chhota primer|प्राइमर छोटा
+AP-PRM-4L,Asian Paints Wall Primer 4L,Asian Paints,box,6900,bada primer|primer char litre|बड़ा प्राइमर
+BG-PRM-1L,Berger Bison Primer 1L,Berger,box,1650,bison primer|berger primer
+AP-TRC-10L,Asian Paints Tractor Emulsion 10L,Asian Paints,bucket,2450,tractor|tractor emulsion|ट्रैक्टर
+AP-APX-20L,Asian Paints Apex Exterior Emulsion 20L,Asian Paints,bucket,6800,apex|exterior paint|bahar wala paint|एपेक्स
+AP-ROY-4L,Asian Paints Royale Luxury Emulsion 4L,Asian Paints,can,2900,royale|royal|रॉयल
+BG-WCO-10L,Berger WeatherCoat Long Life 10L,Berger,bucket,4200,weathercoat|weather coat|वेदरकोट
+NR-SAT-4L,Nerolac Suprema Satin 4L,Nerolac,can,2100,suprema|nerolac satin
+DL-WSH-10L,Dulux Weathershield Max 10L,Dulux,bucket,5200,weathershield|dulux bahar wala
+AP-ENM-1L,Asian Paints Apcolite Enamel 1L,Asian Paints,tin,420,apcolite|chota enamel|apcolite 1 litre
+AP-ENM-4L,Asian Paints Apcolite Enamel 4L,Asian Paints,tin,1550,bada enamel|apcolite 4 litre
+BG-ENM-1L,Berger Luxol Enamel 1L,Berger,tin,390,luxol|berger enamel
+NR-ENM-1L,Nerolac Synthetic Enamel 1L,Nerolac,tin,360,nerolac enamel|synthetic enamel
+JK-PTY-20KG,JK WallMaxx Putty 20kg,JK Cement,bag,850,putty|wall putty|putty bori|पुट्टी|ಪುಟ್ಟಿ
+BW-PTY-40KG,Birla White Wall Care Putty 40kg,Birla White,bag,1450,birla putty|bada putty
+AP-PTY-20KG,Asian Paints TruCare Acrylic Putty 20kg,Asian Paints,bag,900,trucare|acrylic putty
+UT-CEM-50KG,UltraTech Cement 50kg,UltraTech,bag,410,cement|ultratech|siment|सीमेंट|சிமெண்ட்
+AC-CEM-50KG,ACC Gold Cement 50kg,ACC,bag,430,acc|acc gold
+BW-WCM-5KG,Birla White Cement 5kg,Birla White,bag,340,white cement|safed cement|सफेद सीमेंट
+PD-FIX-1KG,Dr Fixit Waterproofing 1kg,Pidilite,box,2400,dr fixit|fixit|waterproofing
+PD-FVC-1KG,Fevicol SH 1kg,Pidilite,box,3600,fevicol|gond|फेविकोल
+GN-THN-1L,Turpentine Thinner 1L,Generic,can,160,thinner|tarpin|तारपीन
+GN-NCT-5L,NC Thinner 5L,Generic,can,650,nc thinner|bada thinner
+GN-BRS-2IN,Paint Brush 2 inch,Generic,dozen,360,chota brush|do inch brush
+GN-BRS-4IN,Paint Brush 4 inch,Generic,dozen,720,bada brush|char inch brush
+GN-ROL-9IN,Paint Roller 9 inch,Generic,piece,180,roller|bada roller|रोलर
+GN-ROL-4IN,Paint Roller 4 inch,Generic,piece,95,chota roller|mini roller
+TM-SND-120,Sandpaper 120 Grit,3M,packet,250,regmal|sandpaper|ragmal|रेगमाल
+GN-TAP-1IN,Masking Tape 1 inch,Generic,roll,45,masking tape|tape
+AP-STN-200ML,Asian Paints Stainer 200ml,Asian Paints,box,1100,stainer|tint|colour stainer
