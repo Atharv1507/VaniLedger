@@ -230,6 +230,24 @@ export function extractDates(tokens, numbers, lex, now = new Date()) {
       if (phrase) { push(addDays(today, offset), i, i + phrase.length - 1, kind); hit = true; break; }
     }
     if (hit) continue;
+    // "kal tak" heard as "paltak" / "pal tak": a word glued to or followed by "tak" (until)
+    // is a deadline, so allow one wrong letter in kal / parso there, and only there.
+    const glued = tokens[i].c.length >= 5 && tokens[i].c.endsWith('tak') ? tokens[i].c.slice(0, -3) : null;
+    const word = glued || (tokens[i + 1] && !tokens[i + 1].use && tokens[i + 1].c === 'tak' ? tokens[i].c : null);
+    if (word && !lex.stopwords.has(word)) {
+      const end = glued ? i : i + 1;
+      const near = (w, target) => w.length === target.length && [...w].filter((ch, k) => ch !== target[k]).length <= 1;
+      // Only sound-alike first letters for kal (pal, gal, cal, tal), never "maal" (goods).
+      const fuzzy = /^[kgpct]al$/.test(word) ? ['tomorrow', 1] : near(word, 'parso') ? ['dayAfter', 2] : null;
+      const wdGlued = glued ? weekdayIndex({ c: glued }, lex) : -1;
+      if (fuzzy) { push(addDays(today, fuzzy[1]), i, end, fuzzy[0]); dates[dates.length - 1].confidence = 0.8; continue; }
+      if (wdGlued >= 0) {
+        let delta = (wdGlued - weekdayOf(today) + 7) % 7;
+        if (delta === 0) delta = 7;
+        push(addDays(today, delta), i, i, 'weekday');
+        continue;
+      }
+    }
     const wd = weekdayIndex(tokens[i], lex);
     if (wd >= 0) {
       let delta = (wd - weekdayOf(today) + 7) % 7;

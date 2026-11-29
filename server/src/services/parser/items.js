@@ -8,7 +8,7 @@ const CONJUNCTIONS = new Set(['aur', 'or', 'and', 'plus', 'tatha', 'evam', 'ani'
 CONJUNCTIONS.delete(canon('or')); // "or" usually means either/or, not "and"
 
 /** Split the token stream into item-sized segments at separators and joining words. */
-export function splitSegments(tokens) {
+export function splitSegments(tokens, numbers = [], lex = null) {
   const segs = [];
   let start = 0;
   tokens.forEach((tk, i) => {
@@ -18,7 +18,34 @@ export function splitSegments(tokens) {
     }
   });
   if (start < tokens.length) segs.push([start, tokens.length - 1]);
-  return segs;
+  return lex ? segs.flatMap((seg) => splitAtQuantities(seg, tokens, numbers, lex)) : segs;
+}
+
+/**
+ * People list items without "aur": "4 bucket tractor 2 darjan brush 20 bag sand".
+ * Start a new item at "<number> <count unit>" when an earlier quantity in the same piece
+ * already has a name after it, and the new quantity has a name after it too. Sizes
+ * ("cement 50 kg wala"), old values in a change ("30 ki jagah 25") and dates never split.
+ */
+function splitAtQuantities([s, e], tokens, numbers, lex) {
+  const qtyStarts = numbers
+    .filter((n) => n.start >= s && n.end < e && !tokens[n.start].use)
+    .filter((n) => { const u = tokens[n.end + 1]; return u && !u.use && lex.units.has(u.c) && lex.countUnits.has(lex.units.get(u.c)); });
+  const hasName = (from, to) => tokens.slice(from, to + 1).some((t) => !t.use && isNameWord(t, lex));
+  const out = [];
+  let cur = s;
+  let prevQtyEnd = null;
+  for (const n of qtyStarts) {
+    const next = qtyStarts.find((m) => m.start > n.start);
+    const nameAfter = hasName(n.end + 2, next ? next.start - 1 : e);
+    if (prevQtyEnd != null && hasName(prevQtyEnd + 2, n.start - 1) && nameAfter) {
+      out.push([cur, n.start - 1]);
+      cur = n.start;
+    }
+    prevQtyEnd = n.end;
+  }
+  out.push([cur, e]);
+  return out;
 }
 
 const emptyQty = { value: null, unit: null, confidence: 0 };
@@ -30,7 +57,7 @@ const emptyQty = { value: null, unit: null, confidence: 0 };
  */
 export function extractItems(tokens, numbers, lex, profiles, { knownSizes, vocab, recent }) {
   const items = [];
-  for (const [s, e] of splitSegments(tokens)) {
+  for (const [s, e] of splitSegments(tokens, numbers, lex)) {
     const inSeg = (i) => i >= s && i <= e;
     tokens.forEach((t) => { if (!inSeg(t.i) && !t.use) t.use = '_other'; });
     const segNums = numbers.filter((n) => inSeg(n.start) && inSeg(n.end));

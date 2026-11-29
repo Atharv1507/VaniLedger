@@ -252,3 +252,19 @@ test('a word that only sounds like a customer name is not taken as the customer'
   assert.equal(d.customer.id, 8);
   assert.equal(d.items[0].product.newItem.name, 'River Sand');
 });
+
+test('items listed without "aur" become separate lines; "kal tak" misheard as "paltak" is still tomorrow', () => {
+  const r = parseNote('Gauda ko chaar bucket tractor do darjan chhota brush aur bis bag riversani paltak.', ctx());
+  assert.equal(r.customer.name, 'Gowda Interiors');
+  assert.deepEqual(r.items.map((it) => [it.quantity.value, it.quantity.unit]), [[4, 'bucket'], [2, 'dozen'], [20, 'bag']]);
+  assert.match(r.items[0].product.name, /Tractor/);
+  assert.match(r.items[1].product.name, /Brush/);
+  assert.ok(r.items[2].product.newItem);
+  assert.equal(r.deliveryDate.value, '2026-11-28');
+});
+
+test('sizes and changes never split an item, and "maal tak" is not a date', () => {
+  assert.equal(parseNote('Suresh ko 10 bag cement 50 kg wala kal bhejna', ctx()).items.length, 1);
+  assert.equal(parseNote('30 bag ki jagah 25 bag cement, 50 kg wala', ctx()).items.length, 1);
+  assert.equal(parseNote('Khan ko maal tak 5 bag cement', ctx()).deliveryDate.value, null);
+});
