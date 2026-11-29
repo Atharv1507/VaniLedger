@@ -8,8 +8,9 @@ services:
     environment:
       PORT: 3000
       DB_PATH: /data/vaniledger.db
-      WHISPER_URL: http://whisper:8080          # Hinglish model (en / hi)
+      WHISPER_URL: http://whisper:8080          # quick Hinglish model (en / hi fallback)
       WHISPER_MULTI_URL: http://whisper:8081    # multilingual model (mr / gu / ta / kn)
+      WHISPER_APEX_URL: http://whisper:8082     # accurate Hinglish model (en / hi), once downloaded
       TZ: Asia/Kolkata
       # Optional. Empty = self-hosted Whisper. Put SARVAM_API_KEY in a .env file to use Sarvam.
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}

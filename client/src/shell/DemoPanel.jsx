@@ -92,6 +92,7 @@ export default function DemoPanel() {
 
   const sttReady = stt.state === 'ready';
   const engine = stt.provider === 'sarvam' ? 'Sarvam speech-to-text' : 'Self-hosted speech engine';
+  const apexPending = sttReady && stt.provider === 'whisper' && stt.engines?.apex !== 'ready';
 
   return (
     <aside className="demo" aria-label="Demo guide">
@@ -111,6 +112,11 @@ export default function DemoPanel() {
               {engine}: {sttReady ? 'ready' : stt.state === 'loading' ? 'loading…' : 'not running'}
             </span>
           </span>
+          {apexPending && (
+            <span style={{ flexBasis: '100%', color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.5 }}>
+              The accurate Hindi/English model (834 MB) is still downloading on first start. Voice works now with the quick model; accuracy improves automatically once it is ready.
+            </span>
+          )}
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             App language
             <select className="select" style={{ minHeight: 38, padding: '4px 10px', width: 'auto' }} value={lang} onChange={(e) => updateSettings({ language: e.target.value })}>

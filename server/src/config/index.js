@@ -10,6 +10,7 @@ const config = {
   dbPath: process.env.DB_PATH || path.join(serverRoot, 'data', 'vaniledger.db'),
   whisperUrl: (process.env.WHISPER_URL || 'http://localhost:8080').replace(/\/$/, ''),
   whisperMultiUrl: (process.env.WHISPER_MULTI_URL || process.env.WHISPER_URL || 'http://localhost:8080').replace(/\/$/, ''),
+  whisperApexUrl: (process.env.WHISPER_APEX_URL || 'http://localhost:8082').replace(/\/$/, ''),
   whisperModel: process.env.WHISPER_MODEL || 'small-q5_1',
   // Sarvam (Indian speech AI) is used when a key is present; otherwise self-hosted Whisper.
   sarvamApiKey: (process.env.SARVAM_API_KEY || '').trim(),

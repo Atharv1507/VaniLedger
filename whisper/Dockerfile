@@ -26,6 +26,7 @@ RUN chmod +x /entrypoint.sh
 ENV WHISPER_MODEL=small-q5_1 \
     WHISPER_THREADS=4 \
     MODELS_DIR=/models \
-    HINGLISH_MODEL_URL=https://huggingface.co/rohitag13/whisper-hindi2hinglish-swift-GGUF/resolve/c630ccae346b7d84a809c9f758b72b2825d14aae/ggml-hinglish-swift-q5_1.bin
-EXPOSE 8080 8081
+    HINGLISH_MODEL_URL=https://huggingface.co/rohitag13/whisper-hindi2hinglish-swift-GGUF/resolve/c630ccae346b7d84a809c9f758b72b2825d14aae/ggml-hinglish-swift-q5_1.bin \
+    APEX_MODEL_URL=https://huggingface.co/Marquestra/Whisper-Hindi2Hinglish-Apex-GGML/resolve/d1de3ff618856e5675c47d3158ca820506fb4d9e/ggml-apex-hinglish-q8_0.bin
+EXPOSE 8080 8081 8082
 ENTRYPOINT ["/entrypoint.sh"]
