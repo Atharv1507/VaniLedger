@@ -6,8 +6,12 @@
  * Marathi, Gujarati, Tamil, Kannada and common mis-hearings from speech-to-text.
  */
 export const UNITS = {
-  bag: { uqc: 'BAG', words: ['bag', 'bags', 'bora', 'bore', 'bori', 'boriya', 'boriyan', 'katta', 'katte', 'kattha', 'kattaa', 'thaila', 'thaili', 'thela', 'theli', 'thelo', 'goni', 'gooni', 'guni', 'gunny', 'sack', 'sacks', 'pishvi', 'poti', 'pote', 'kothlo', 'chila', 'cheela', 'muute', 'mutai', 'moottai', 'muttai', 'pai'] },
-  box: { uqc: 'BOX', words: ['box', 'boxes', 'boks', 'baks', 'baaks', 'dabba', 'dabbe', 'dabbo', 'dibba', 'dibbi', 'peti', 'petti', 'petiya', 'petya', 'pettige', 'khoka', 'khoke', 'tappa', 'baksa', 'pack box'] },
+  bag: { uqc: 'BAG', words: ['bag', 'bags', 'bora', 'bore', 'bori', 'boriya', 'boriyan', 'katta', 'katte', 'kattha', 'kattaa', 'thaila', 'thaili', 'thela', 'theli', 'thelo', 'goni', 'gooni', 'guni', 'gunny', 'sack', 'sacks', 'pishvi', 'poti', 'pote', 'kothlo', 'chila', 'cheela', 'muute', 'mutai', 'moottai', 'muttai', 'pai',
+    // how speech engines write a fast "bag" in Hinglish ("bis bad river sand")
+    'bad', 'baig', 'beg', 'bage'] },
+  box: { uqc: 'BOX', words: ['box', 'boxes', 'boks', 'baks', 'baaks', 'dabba', 'dabbe', 'dabbo', 'dibba', 'dibbi', 'peti', 'petti', 'petiya', 'petya', 'pettige', 'khoka', 'khoke', 'tappa', 'baksa', 'pack box',
+    // speech-engine spellings of "dabba"
+    'daba', 'dabae', 'dabay', 'dabbae', 'dibbe'] },
   carton: { uqc: 'CTN', words: ['carton', 'cartons', 'cartoon', 'kartan', 'kartoon', 'ctn', 'master'] },
   bundle: { uqc: 'BDL', words: ['bundle', 'bundles', 'bandal', 'bandl', 'gaddi', 'gaddhi', 'gaddiyan', 'gatthar', 'gattha', 'gathri', 'gathari', 'poola', 'pula', 'pulla', 'kattu', 'bhara'] },
   dozen: { uqc: 'DOZ', words: ['dozen', 'dozens', 'darjan', 'darzan', 'darjen', 'dazan', 'dajan', 'doz'] },

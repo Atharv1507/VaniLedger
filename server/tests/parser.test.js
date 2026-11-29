@@ -268,3 +268,21 @@ test('sizes and changes never split an item, and "maal tak" is not a date', () =
   assert.equal(parseNote('30 bag ki jagah 25 bag cement, 50 kg wala', ctx()).items.length, 1);
   assert.equal(parseNote('Khan ko maal tak 5 bag cement', ctx()).deliveryDate.value, null);
 });
+
+test('speech-engine spellings of trade words still parse (Apex transcripts)', () => {
+  const a = parseNote('Gauda ko chaar bucket tractor, do darjan chhota brush aur bis bad river se end kal tak.', ctx());
+  assert.deepEqual(a.items.map((it) => [it.quantity.value, it.quantity.unit]), [[4, 'bucket'], [2, 'dozen'], [20, 'bag']]);
+  assert.equal(a.items[2].product.newItem.name, 'River Sand');
+  const b = parseNote('Suresh ko paanch dabae naamil kal bhejna.', ctx());
+  assert.equal(b.items[0].quantity.unit, 'box');
+  assert.ok(b.items[0].product.candidates.every((c) => /Enamel/.test(c.name)));
+});
+
+test('vowel-mangled trade words still find the product ("innaamal", "animal" → enamel)', () => {
+  for (const heard of ['innaamal', 'animal', 'naamil', 'inamel']) {
+    const r = parseNote(`Suresh ko paanch tappa ${heard} bhejna hai kalta.`, ctx());
+    assert.equal(r.items.length, 1, heard);
+    assert.ok(r.items[0].product.candidates.length && r.items[0].product.candidates.every((c) => /Enamel/.test(c.name)), heard);
+    assert.equal(r.deliveryDate.value, '2026-11-28', heard);
+  }
+});

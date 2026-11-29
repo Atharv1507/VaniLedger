@@ -15,6 +15,23 @@ const GENERIC_PRODUCT = new Set(['paint', 'paints', 'and', 'the', 'generic', 'in
 
 const TOKEN_MATCH = 0.86;
 
+/*
+ * Speech engines get the consonants of an unfamiliar trade word right but not its vowels:
+ * "enamel" comes back as "innaamal", "animal", "naamil". For product words only, the same
+ * consonants in the same order (vowels ignored, no voicing merges, so "bantu" ≠ "paint")
+ * count as a match. Long words only; brands still need a closer spelling (≥ 0.9).
+ */
+const consonants = (w) => canon(w).replace(/[aeiouyh]/g, '').replace(/([a-z])\1+/g, '$1');
+function productWordSimilarity(token, word) {
+  const base = wordSimilarity(token, word);
+  if (base >= TOKEN_MATCH) return base;
+  const a = canon(token);
+  const b = canon(word);
+  const ka = consonants(a);
+  if (a.length >= 5 && b.length >= 5 && Math.abs(a.length - b.length) <= 3 && ka.length >= 3 && ka === consonants(b)) return 0.88;
+  return base;
+}
+
 /* ---------------------------------------------------------------- customers */
 
 function phraseIn(tokens, phrase) {
@@ -148,7 +165,7 @@ function aliasHit(tokens, alias, stopwords = new Set()) {
     for (let k = 0; k < alias.length; k += 1) {
       const tk = tokens[i + k];
       const usable = tk && (!tk.use || tk.use === 'size' || tk.use === 'intent') && (!stopwords.has(tk.c) || tk.c === alias[k]);
-      const sim = usable ? (/^\d/.test(alias[k]) ? (tk.c === alias[k] ? 1 : 0) : wordSimilarity(tk.c, alias[k])) : 0;
+      const sim = usable ? (/^\d/.test(alias[k]) ? (tk.c === alias[k] ? 1 : 0) : productWordSimilarity(tk.c, alias[k])) : 0;
       if (sim < TOKEN_MATCH) { ok = false; break; }
       idx.push(tk.i);
     }
@@ -186,7 +203,7 @@ export function matchProduct(tokens, profiles, { sizes = [], recentProductIds = 
     let kwHits = 0;
     const kwIdx = [];
     for (const k of p.keywords) {
-      const tk = content.find((t) => wordSimilarity(t.c, k) >= TOKEN_MATCH);
+      const tk = content.find((t) => productWordSimilarity(t.c, k) >= TOKEN_MATCH);
       if (tk) { kwHits += 1; kwIdx.push(tk.i); }
     }
     let brandHit = 0;

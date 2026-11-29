@@ -10,6 +10,8 @@ export function tokenize(text) {
   // List bullets at line starts ("1. Apex 4 bucket", "2) putty", "- roller") are not quantities.
   const raw = String(text || '').normalize('NFC').replace(/^[ \t]*(?:\d{1,2}[.)]|[-•*])[ \t]+/gm, '');
   let t = transliterate(raw).toLowerCase();
+  // Multi-word mishearings of common trade items ("river sand" → "river se end", "riversani").
+  t = t.replace(/\briver\s*s[ae]?\s*(?:end|and|ani|aand|en)\b|\briversani\b|\breverse\s+(?:end|and)\b/g, 'river sand');
   // Strip Latin accents ("Bhéjo" → bhejo) after transliteration, so Indic vowel signs stay intact.
   t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   t = t.replace(/₹/g, ' rs ');

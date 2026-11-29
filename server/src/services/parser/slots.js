@@ -232,7 +232,9 @@ export function extractDates(tokens, numbers, lex, now = new Date()) {
     if (hit) continue;
     // "kal tak" heard as "paltak" / "pal tak": a word glued to or followed by "tak" (until)
     // is a deadline, so allow one wrong letter in kal / parso there, and only there.
-    const glued = tokens[i].c.length >= 5 && tokens[i].c.endsWith('tak') ? tokens[i].c.slice(0, -3) : null;
+    // Also "kalta" / "kaltk" (the k of tak swallowed), but only on an exact kal / parso.
+    const clipped = /^(kal|parso|parson)(ta|tk)$/.exec(tokens[i].c);
+    const glued = clipped ? clipped[1] : tokens[i].c.length >= 5 && tokens[i].c.endsWith('tak') ? tokens[i].c.slice(0, -3) : null;
     const word = glued || (tokens[i + 1] && !tokens[i + 1].use && tokens[i + 1].c === 'tak' ? tokens[i].c : null);
     if (word && !lex.stopwords.has(word)) {
       const end = glued ? i : i + 1;
