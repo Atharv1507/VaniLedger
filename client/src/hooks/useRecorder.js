@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const BARS = 28;
 
-/** Encode mono Float32 samples as a 16-bit PCM WAV (what whisper.cpp expects). */
+/** Encode mono Float32 samples as a 16-bit PCM WAV (what the speech API expects). */
 function encodeWav(samples, sampleRate) {
   const buffer = new ArrayBuffer(44 + samples.length * 2);
   const view = new DataView(buffer);

@@ -107,7 +107,7 @@ test('fluent nonsense from very noisy audio is treated as noisy', () => {
   assert.equal(d.amount.value, null);
 });
 
-test('a clean Whisper transcript is not flagged', () => {
+test('a clean transcript is not flagged', () => {
   const d = parseNote('Ramesh Traders Go 10 box primer, Bejna Hai Friday Tark, Aur 5000 Pending Hai', ctx('en', { sttConfidence: 1 }));
   assert.deepEqual(d.issues, []);
   assert.equal(d.product.id, 1);

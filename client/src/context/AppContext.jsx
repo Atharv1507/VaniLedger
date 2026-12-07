@@ -30,7 +30,7 @@ export function AppProvider({ children }) {
   useEffect(() => { loadSettings(); }, [loadSettings]);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
-  // Poll the self-hosted Whisper status: fast while it is loading, slow once ready.
+  // Poll the speech engine status: often while it is not ready, rarely once it is.
   useEffect(() => {
     let timer;
     let alive = true;
@@ -38,9 +38,7 @@ export function AppProvider({ children }) {
       try {
         const { stt: s } = await api.voiceStatus();
         if (alive) setStt(s);
-        // Keep polling quickly until the accurate Hinglish model (Apex) has finished downloading too.
-        const settling = s.state !== 'ready' || (s.provider === 'whisper' && s.engines?.apex !== 'ready');
-        timer = setTimeout(check, settling ? 6000 : 30000);
+        timer = setTimeout(check, s.state !== 'ready' ? 6000 : 30000);
       } catch {
         if (alive) setStt({ state: 'offline' });
         timer = setTimeout(check, 10000);

@@ -6,23 +6,15 @@ After a phone call, the merchant taps one big mic and speaks for five seconds, f
 structured order, links it with the customer's WhatsApp quote, shows a confirmation card, and puts the
 dispatch and the payment follow-up into today's queue.
 
-> Wispr Flow Hackathon, Round 2 prototype. It is a phone-first product, so on a desktop the app runs
-> inside a phone frame, with a **Demo Controls** panel that simulates what the phone would do by
-> itself (incoming calls, WhatsApp messages, noisy audio).
+> It is a phone-first product, so on a desktop the app runs inside a phone frame, with a
+> **Demo Controls** panel that simulates what the phone would do by itself (incoming calls,
+> WhatsApp messages, noisy audio).
 
-> [!IMPORTANT]
-> **Evaluators: please give the first start a few minutes.** `docker compose up --build` compiles the
-> speech engine and then downloads three open-source speech models (about 1.1 GB in total, once).
-> - **Build:** about 5–10 minutes the first time (whisper.cpp is compiled from source).
-> - **App screen:** ready at http://localhost:3000 within seconds of the build finishing. Typing and the
->   sample voice notes work straight away.
-> - **Voice (quick model):** ready about 30 seconds later.
-> - **Voice (accurate Hindi/English model, 834 MB):** ready after its download, typically 2–10 minutes
->   depending on your connection. Until then the demo panel says it is still downloading, and voice
->   notes use the quick model.
->
-> You can follow progress with `docker compose logs -f whisper` (look for *"Accurate Hinglish model (Apex)
-> loading on :8082"*). Later starts reuse the downloaded models and are ready in seconds.
+> [!NOTE]
+> **Voice notes need a Sarvam API key.** Speech-to-text is Sarvam Saaras v4 (an Indian provider).
+> Put `SARVAM_API_KEY=...` in a `.env` file next to `docker-compose.yml` before
+> `docker compose up --build` (get a key at https://dashboard.sarvam.ai). Without a key the app still
+> runs at http://localhost:3000: typed notes, the sample notes and WhatsApp all work; only the mic is off.
 
 ---
 
@@ -33,11 +25,11 @@ dispatch and the payment follow-up into today's queue.
 | Frontend | **React 19 + Vite** (JavaScript / JSX, no TypeScript), React Router, Phosphor icons, GSAP for small motion, self-hosted fonts (Calistoga, Inter, Noto Sans for Devanagari / Gujarati / Tamil / Kannada). Installable PWA. |
 | Backend | **Node.js 22 + Express 5**, plain JavaScript (ES modules), **MVC**: `routes → controllers → services → models` |
 | Database | **SQLite** via `better-sqlite3` (single file, created and seeded automatically; small forward-only migrations) |
-| Speech-to-text | **whisper.cpp** (self-hosted, open source): Oriserve *Whisper-Hindi2Hinglish-Apex* for English / Hindi / Hinglish (with the smaller *Swift* model as quick-start fallback), OpenAI *Whisper small* for Marathi, Gujarati, Tamil, Kannada. Optional **Sarvam Saaras v4** when `SARVAM_API_KEY` is set. |
+| Speech-to-text | **Sarvam Saaras v4** (cloud, Indian provider) in `codemix` mode, for English, Hindi, Hinglish, Marathi, Gujarati, Tamil and Kannada. Needs `SARVAM_API_KEY`. |
 | Order understanding | Own rule-based parser (no LLM): Indic transliteration, per-language lexicons, fuzzy + sound-alike matching, intent rules, confidence scoring |
 | Messaging | WhatsApp Business Cloud API webhook format (simulated in the demo) and `wa.me` links for replies |
 | Tests | Node's built-in test runner (`node --test`) |
-| Packaging | **Docker Compose**: `app` (Express serving the API + built React app) and `whisper` (speech engine) |
+| Packaging | **Docker Compose**: one `app` service (Express serving the API + built React app) |
 
 ## Setup
 
@@ -47,7 +39,7 @@ Requirements: [Docker Desktop](https://www.docker.com/products/docker-desktop/) 
 
 ```bash
 git clone <this repo> vaniledger && cd vaniledger
-docker compose up --build        # first start: see the note above (5–10 min build + model downloads)
+docker compose up --build        # first build takes a few minutes
 ```
 
 Open **http://localhost:3000**. Useful commands:
@@ -55,8 +47,7 @@ Open **http://localhost:3000**. Useful commands:
 ```bash
 docker compose logs -f app       # backend logs
 docker compose down              # stop everything (data is kept in Docker volumes)
-docker compose down -v           # stop and delete all data and downloaded models
-docker compose up --build app    # start only the app, without the speech engine
+docker compose down -v           # stop and delete all data
 ```
 
 ### Option B: run locally without Docker
@@ -78,33 +69,28 @@ npm run dev
 cd server && npm test
 ```
 
-Without Docker there is no speech engine unless you run a whisper.cpp server yourself (`WHISPER_URL`, default `http://localhost:8080`) or set `SARVAM_API_KEY`. Typing notes and the sample notes work either way.
+Voice notes need `SARVAM_API_KEY` in the environment, e.g. `cd server && node --env-file=../.env src/server.js`. Typing notes and the sample notes work without it.
 
 ### Configuration
 
-No `.env` file is needed: every setting has a default. To override, copy `.env.example` to `.env`:
+Every setting has a default; only `SARVAM_API_KEY` is needed, for voice notes. Copy `.env.example` to `.env`:
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `3000` | Port for the API and the web app |
 | `DB_PATH` | `/data/vaniledger.db` (Docker) / `server/data/vaniledger.db` | SQLite database file |
-| `WHISPER_APEX_URL` | `http://whisper:8082` | Accurate Hinglish speech model (English / Hindi notes) |
-| `WHISPER_URL` | `http://whisper:8080` | Quick Hinglish speech model (used until Apex is ready, and as backup) |
-| `WHISPER_MULTI_URL` | `http://whisper:8081` | Multilingual speech model (Marathi, Gujarati, Tamil, Kannada) |
-| `SARVAM_API_KEY` | *(empty)* | Optional: use Sarvam Saaras v4 for speech-to-text, Whisper becomes the backup |
+| `SARVAM_API_KEY` | *(empty)* | Sarvam speech-to-text key. Empty = voice notes off (typing still works) |
+| `SARVAM_MODEL` | `saaras:v4` | Sarvam speech model |
+| `SARVAM_MODE` | `codemix` | English words in English letters, Hindi in Devanagari |
 | `TZ` | `Asia/Kolkata` | Timezone for "today" in the dispatch and payment queues |
 
 ### What to expect on first start
 
-- No API keys and no `.env` file are needed.
-- The app screen is ready within seconds. The `whisper` container downloads its three open-source models once:
-  the 60 MB quick Hinglish model (ready in under a minute), the 190 MB multilingual model, and the 834 MB
-  accurate Hinglish model (2–10 minutes, depending on your connection). Until a model is ready the mic shows
-  *"speech engine loading"*; typing notes and the sample voice notes work straight away.
-- Give Docker at least 4 GB of memory (Docker Desktop → Settings → Resources). The speech container uses about 2 GB.
-- **Better Hinglish (optional):** put `SARVAM_API_KEY=...` in a `.env` file next to `docker-compose.yml`
-  and restart. The app then uses **Sarvam Saaras v4**, with Whisper as automatic backup.
-- Data persists in Docker volumes. Use **Settings → Reset demo data** (or the demo panel) to start over.
+- The app screen is ready within seconds of the build finishing.
+- With `SARVAM_API_KEY` set, the mic works straight away. Without it, the mic is off and the demo panel says
+  *"no API key"*; typing notes and the sample voice notes still work.
+- Sarvam charges about ₹30 per hour of audio (₹0.50 a minute), billed per second, so a 15-second note costs about ₹0.13.
+- Data persists in a Docker volume. Use **Settings → Reset demo data** (or the demo panel) to start over.
 
 ## Quick tour (about 2 minutes)
 
@@ -132,16 +118,14 @@ No `.env` file is needed: every setting has a default. To override, copy `.env.e
 │  • mic → 16 kHz WAV      │─────▶│   routes → controllers → services → models   │
 │    (converted on device) │      │   rule-based parser (no LLM)    SQLite       │
 │  • confirmation card     │◀─────│                                              │
-│                          │      │ whisper  :8080 (internal)                    │
-└──────────────────────────┘      │   whisper.cpp: Hinglish-Apex (+Swift), small │
-                                  └──────────────────────────────────────────────┘
-   optional: SARVAM_API_KEY → Sarvam Saaras v4 cloud speech-to-text (Whisper becomes backup)
+└──────────────────────────┘      └──────────────────────────────────────────────┘
+   voice clip only → Sarvam Saaras v4 cloud speech-to-text (SARVAM_API_KEY)
 ```
 
 | Step | What happens | Where |
 |---|---|---|
 | Capture | Tap-to-record, auto-stop at 15 s, converted to 16 kHz mono WAV in the browser | `client/src/hooks/useRecorder.js` |
-| Speech-to-text | **Sarvam Saaras v4** (`codemix` mode: English business words stay in English letters, Hindi words in Devanagari) when `SARVAM_API_KEY` is set, otherwise self-hosted **whisper.cpp** with three open-source models: [Oriserve Whisper-Hindi2Hinglish-Apex](https://huggingface.co/Oriserve/Whisper-Hindi2Hinglish-Apex) (Apache-2.0, a Whisper large-v3-turbo fine-tune for Hindi, Hinglish and Indian English that writes Roman Hinglish; 8-bit [whisper.cpp build](https://huggingface.co/Marquestra/Whisper-Hindi2Hinglish-Apex-GGML), ~4–6 s per note on a laptop CPU) for English/Hindi, with the small [Swift](https://huggingface.co/Oriserve/Whisper-Hindi2Hinglish-Swift) model (~1.5 s, less accurate) covering the first minutes while Apex downloads, and OpenAI Whisper small (MIT) for Marathi, Gujarati, Tamil and Kannada. The merchant's own customer and product names go in as Sarvam `keyterms` / the Whisper prompt to bias recognition. Audio is held in memory only and never stored. | `server/src/services/stt/` |
+| Speech-to-text | **Sarvam Saaras v4** (`codemix` mode: English business words stay in English letters, Hindi words in Devanagari). The merchant's own customer and product names go in as Sarvam `keyterms` to bias recognition. Audio is held in memory only and never stored. | `server/src/services/stt/` |
 | Extraction | **Deterministic rule parser, no LLM.** Scripts are transliterated to Roman letters, then per-language word lists find numbers, units, dates, amounts and intent, and fuzzy plus sound-alike matching finds the customer and the product. Runs in under ~10 ms. | `server/src/services/parser/` |
 | Intent | Rules detect **change** ("30 ki jagah 25", "10 nahi 12", "change 30 to 25", "kal ki jagah parso"), **cancel** ("cancel kar do", "mat bhejna", "nahi chahiye") and new orders, then match changes to the customer's open order by item and old quantity. | `parser/intent.js`, `services/intentResolver.js` |
 | Line items | Notes and messages are split into items at "aur / and / ani / ane / matrum / mattu", commas, new lines and list bullets; each item is parsed on its own, customer/date/amount apply to the whole order. Items share an order (`orders.group_id`). | `parser/items.js`, `services/orderGroups.js` |
@@ -155,7 +139,7 @@ No `.env` file is needed: every setting has a default. To override, copy `.env.e
 Customer names, phone numbers and amounts are personal data under India's **DPDP Act 2023**. Sending
 them to an AI vendor is legal with safeguards, but it adds a processor, a contract, cross-border
 questions, and a cost that rises with every note. VaniLedger avoids all of that. Only the short voice
-clip goes to the speech engine (Sarvam, an Indian provider, or the self-hosted Whisper); extraction,
+clip goes to the speech engine (Sarvam, an Indian provider); extraction,
 customers, orders and amounts never leave the VaniLedger server. The vocabulary is
 small and fixed (the merchant's own customers and catalog, plus language word lists), so code
 extraction is reliable and fast, and it costs nothing per note.
@@ -181,16 +165,15 @@ orders, or revisions to an open order (*"5 nahi 8 bucket kar dena"*).
 ## Project structure
 
 ```
-docker-compose.yml        app (port 3000) + whisper (internal)
+docker-compose.yml        app (port 3000)
 Dockerfile                multi-stage: build React → slim Node runtime
-whisper/                  whisper.cpp build + model download on first start
 server/                   Node.js + Express, MVC, plain JavaScript (ES modules)
   src/config/             defaults for every env var
   src/db/                 schema.sql, connection, seed.js, seed/catalog.csv (30 demo products)
   src/models/             Customer, Product, Order, Payment, FollowUp, WhatsAppMessage, TimelineEvent…
   src/controllers/        dashboard, customer, voice, whatsapp, catalog, queue, settings, demo
   src/routes/             /api routes
-  src/services/           parser/, stt/ (Sarvam + Whisper), dedupe, whatsappSync, orderService, phone, fuzzy
+  src/services/           parser/, stt/ (Sarvam), dedupe, whatsappSync, orderService, phone, fuzzy
   tests/                  node:test suites (parser in 6 languages, dedupe, CSV import)
 client/                   React 19 + Vite, JSX (no TypeScript)
   src/shell/              phone frame + demo panel
@@ -213,12 +196,12 @@ Download the sample from the app (*Catalog → Sample CSV*) or see `server/src/d
 ## Privacy
 
 - Audio is never written to disk. Only transcripts and structured fields are stored.
-- No LLM or chatbot is involved. Extraction runs as code on the VaniLedger server. Speech-to-text is either the self-hosted `whisper` container or, if you add a key, Sarvam (only the voice clip is sent).
+- No LLM or chatbot is involved. Extraction runs as code on the VaniLedger server. Speech-to-text is Sarvam, an Indian provider, and only the voice clip is sent.
 - WhatsApp: only customers the merchant added are processed.
 - Export all data (Settings → Export) and per-customer delete (cascades to every record).
 
-## Known prototype limits
+## Known limits
 
 - On desktop, calls and WhatsApp are simulated through the Demo panel. Production would use Android's call-log trigger and the WhatsApp Business webhook.
 - The mic and Contact Picker need `localhost` or HTTPS.
-- Speech runs on the CPU inside Docker (no GPU), so a voice note takes about 4–6 s (Hindi/English, Apex) or about 5 s (Marathi, Gujarati, Tamil, Kannada) on a laptop. The quick Swift model takes about 1.5 s but mishears more names and brands.
+- Voice notes need an internet connection and a Sarvam key; there is no offline speech engine.

@@ -1,5 +1,7 @@
 # One command: docker compose up --build
-# Then open http://localhost:3000  (no API keys, no .env needed)
+# Then open http://localhost:3000
+# Voice notes use Sarvam speech-to-text: put SARVAM_API_KEY=... in a .env file next to this one.
+# Without a key the app still runs (typed notes, samples, WhatsApp); only voice notes are off.
 services:
   app:
     build: .
@@ -8,27 +10,13 @@ services:
     environment:
       PORT: 3000
       DB_PATH: /data/vaniledger.db
-      WHISPER_URL: http://whisper:8080          # quick Hinglish model (en / hi fallback)
-      WHISPER_MULTI_URL: http://whisper:8081    # multilingual model (mr / gu / ta / kn)
-      WHISPER_APEX_URL: http://whisper:8082     # accurate Hinglish model (en / hi), once downloaded
       TZ: Asia/Kolkata
-      # Optional. Empty = self-hosted Whisper. Put SARVAM_API_KEY in a .env file to use Sarvam.
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_MODEL: ${SARVAM_MODEL:-saaras:v4}
+      SARVAM_MODE: ${SARVAM_MODE:-codemix}
     volumes:
       - app-data:/data
-    restart: unless-stopped
-    # Deliberately no depends_on: the app starts instantly and shows "speech engine
-    # loading" until Whisper has downloaded its model.
-
-  whisper:
-    build: ./whisper
-    environment:
-      WHISPER_MODEL: small-q5_1
-      WHISPER_THREADS: 4
-    volumes:
-      - whisper-models:/models
     restart: unless-stopped
 
 volumes:
   app-data:
-  whisper-models:

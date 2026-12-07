@@ -1,5 +1,5 @@
 import { parseNote, applyCorrection, applyConfidenceRules } from '../services/parser/index.js';
-import { parserContext, whisperPrompt, sttKeyterms, sinceIso } from '../services/parserContext.js';
+import { parserContext, sttKeyterms, sinceIso } from '../services/parserContext.js';
 import { findOrderMergeCandidate } from '../services/dedupe.js';
 import { confirmDraft } from '../services/orderService.js';
 import { sttStatus, transcribe } from '../services/stt/index.js';
@@ -22,19 +22,19 @@ function withMerge(rawDraft) {
 }
 
 export async function getStatus(req, res) {
-  res.json({ stt: await sttStatus({ force: req.query.force === '1' }) });
+  res.json({ stt: await sttStatus() });
 }
 
-/** Audio (16 kHz WAV from the browser) → Sarvam or self-hosted Whisper → text. Audio is never stored. */
+/** Audio (16 kHz WAV from the browser) → Sarvam → text. Audio is never stored. */
 export async function transcribeAudio(req, res) {
   if (!req.file?.buffer?.length) throw badRequest('No audio received');
   const language = langOf(req);
   const status = await sttStatus();
   if (status.state !== 'ready') {
-    throw new HttpError(503, status.state === 'loading' ? 'Speech engine is still loading' : 'Speech engine is offline', 'STT_UNAVAILABLE');
+    throw new HttpError(503, status.reason === 'key-not-set' ? 'Speech engine is off: SARVAM_API_KEY is not set' : 'Speech engine is offline', 'STT_UNAVAILABLE');
   }
   try {
-    res.json(await transcribe(req.file.buffer, { language, keyterms: sttKeyterms(), prompt: whisperPrompt() }));
+    res.json(await transcribe(req.file.buffer, { language, keyterms: sttKeyterms() }));
   } catch (err) {
     throw new HttpError(503, `Speech engine error: ${err.message}`, 'STT_UNAVAILABLE');
   }

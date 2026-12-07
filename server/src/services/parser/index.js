@@ -86,7 +86,7 @@ export function parseNote(text, ctx = {}) {
 }
 
 /**
- * Share of meaningful words the parser recognised. Whisper can hallucinate fluently on very
+ * Share of meaningful words the parser recognised. Speech engines can hallucinate fluently on very
  * noisy audio (high probability, nonsense words), so a transcript that is mostly unknown words
  * is treated as noisy no matter how confident the recogniser was.
  */

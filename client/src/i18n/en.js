@@ -48,7 +48,7 @@ export default {
   'onboard.welcome': 'Your voice ledger for calls and WhatsApp', 'onboard.chooseLang': 'Choose your language',
   'onboard.langHint': 'Speak in this language or Hinglish. Switch anytime in Settings.', 'onboard.continue': 'Continue',
   'onboard.privacyTitle': 'Your customers’ data stays with you',
-  'onboard.privacy1': 'Only your voice clip is sent for speech-to-text (Sarvam, an Indian provider, or our own server). Order details are worked out by our own code, never by an AI chatbot.',
+  'onboard.privacy1': 'Only your voice clip is sent for speech-to-text (Sarvam, an Indian provider). Order details are worked out by our own code, never by an AI chatbot.',
   'onboard.privacy2': 'Audio is deleted immediately. Only the text and order details are saved.',
   'onboard.privacy3': 'WhatsApp is read only for customers you add. Other chats are ignored.',
   'onboard.privacy4': 'Export or delete any customer’s data anytime.',

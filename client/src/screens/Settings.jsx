@@ -46,7 +46,7 @@ export default function Settings() {
           </Link>
           <div className="setting">
             <Waveform size={22} aria-hidden="true" />
-            <span className="setting__main"><span className="setting__title">{t('settings.speech')}</span><span className="setting__meta" style={{ display: 'block' }}>{stt.provider === 'sarvam' ? `Sarvam · ${stt.model}` : `Self-hosted · ${stt.model || 'whisper'}`}</span></span>
+            <span className="setting__main"><span className="setting__title">{t('settings.speech')}</span><span className="setting__meta" style={{ display: 'block' }}>{`Sarvam · ${stt.model || 'saaras:v4'}`}</span></span>
             <span className={`badge ${sttBadge}`}>{sttLabel}</span>
             <button type="button" className="icon-btn" onClick={recheck} aria-label="Re-check speech engine"><ArrowClockwise size={18} /></button>
           </div>
@@ -69,7 +69,7 @@ export default function Settings() {
           </button>
         </div>
       </section>
-      <p className="screen__sub" style={{ textAlign: 'center', marginTop: 24 }}>VaniLedger · prototype · {t('app.tagline')}</p>
+      <p className="screen__sub" style={{ textAlign: 'center', marginTop: 24 }}>VaniLedger · {t('app.tagline')}</p>
     </main>
   );
 }

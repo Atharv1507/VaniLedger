@@ -42,7 +42,7 @@ function Outcome({ result, onOpen }) {
 }
 
 /**
- * Judges' guide (desktop only). Each scenario stands in for something that would happen on the
+ * Demo controls (desktop only). Each scenario stands in for something that would happen on the
  * merchant's phone by itself: a voice note, a phone call ending, a WhatsApp message arriving.
  */
 export default function DemoPanel() {
@@ -91,8 +91,8 @@ export default function DemoPanel() {
   };
 
   const sttReady = stt.state === 'ready';
-  const engine = stt.provider === 'sarvam' ? 'Sarvam speech-to-text' : 'Self-hosted speech engine';
-  const apexPending = sttReady && stt.provider === 'whisper' && stt.engines?.apex !== 'ready';
+  const engine = 'Sarvam speech-to-text';
+  const noKey = stt.reason === 'key-not-set';
 
   return (
     <aside className="demo" aria-label="Demo guide">
@@ -109,12 +109,12 @@ export default function DemoPanel() {
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <Waveform size={20} aria-hidden="true" />
             <span className={`badge ${sttReady ? 'badge--green' : stt.state === 'loading' ? 'badge--saffron' : 'badge--red'}`} style={{ fontSize: 13 }}>
-              {engine}: {sttReady ? 'ready' : stt.state === 'loading' ? 'loading…' : 'not running'}
+              {engine}: {sttReady ? 'ready' : noKey ? 'no API key' : stt.state === 'loading' ? 'loading…' : 'not running'}
             </span>
           </span>
-          {apexPending && (
+          {noKey && (
             <span style={{ flexBasis: '100%', color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.5 }}>
-              The accurate Hindi/English model (834 MB) is still downloading on first start. Voice works now with the quick model; accuracy improves automatically once it is ready.
+              Voice notes need a Sarvam key: put SARVAM_API_KEY=… in the .env file and restart. Typed notes and the samples work without it.
             </span>
           )}
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

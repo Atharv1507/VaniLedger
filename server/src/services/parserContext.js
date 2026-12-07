@@ -28,10 +28,3 @@ export function sttKeyterms() {
   const products = Product.all().flatMap((p) => [p.name.replace(/\s\d.*$/, ''), ...(p.aliases || []).slice(0, 1)]);
   return [...new Set([...customers, ...products])].slice(0, 50);
 }
-
-/** Initial prompt for Whisper: biases recognition toward names this merchant actually uses. */
-export function whisperPrompt() {
-  const names = Customer.vocabulary().map((c) => c.name);
-  const products = Product.all().flatMap((p) => [p.name.replace(/\s\d.*$/, ''), ...(p.aliases || []).slice(0, 1)]);
-  return [...new Set([...names, ...products])].join(', ');
-}

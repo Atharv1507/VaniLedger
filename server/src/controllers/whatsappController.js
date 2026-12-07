@@ -2,7 +2,7 @@ import { extractMessages, processIncoming, getIgnoredLog } from '../services/wha
 import { badRequest } from '../utils/httpError.js';
 
 /**
- * Webhook shaped like the WhatsApp Business Cloud API. In the prototype the demo panel
+ * Webhook shaped like the WhatsApp Business Cloud API. On desktop the demo panel
  * posts here; in production Meta would, with the 15-minute rolling sync as backup.
  */
 export function receiveWebhook(req, res) {

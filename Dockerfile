@@ -21,7 +21,6 @@ ENV NODE_ENV=production \
     PORT=3000 \
     DB_PATH=/data/vaniledger.db \
     CLIENT_DIST=/app/client/dist \
-    WHISPER_URL=http://whisper:8080 \
     TZ=Asia/Kolkata
 WORKDIR /app
 COPY --from=server-deps /app/server/node_modules ./server/node_modules
