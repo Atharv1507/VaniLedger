@@ -1,14 +1,17 @@
 import { transliterate } from './transliterate.js';
 import { canon } from '../fuzzy.js';
+import { markItemCodes, attachItemCodes } from './codes.js';
 
 /**
  * Turn any transcript (Roman Hinglish, Devanagari, Gujarati, Tamil, Kannada, or a mix)
  * into Roman tokens the slot extractors understand.
  *   "रमेश को ₹5,000 बाकी, 10box"  →  ramesh ko rs 5000 baaki 10 box
+ * With `products`, catalog item codes ("AP-PRM-1L") become one token each (use = 'sku').
  */
-export function tokenize(text) {
+export function tokenize(text, { products = null } = {}) {
   // List bullets at line starts ("1. Apex 4 bucket", "2) putty", "- roller") are not quantities.
-  const raw = String(text || '').normalize('NFC').replace(/^[ \t]*(?:\d{1,2}[.)]|[-•*])[ \t]+/gm, '');
+  const bulletless = String(text || '').normalize('NFC').replace(/^[ \t]*(?:\d{1,2}[.)]|[-•*])[ \t]+/gm, '');
+  const { text: raw, hits } = markItemCodes(bulletless, products);
   let t = transliterate(raw).toLowerCase();
   // Multi-word mishearings of common trade items ("river sand" → "river se end", "riversani").
   t = t.replace(/\briver\s*s[ae]?\s*(?:end|and|ani|aand|en)\b|\briversani\b|\breverse\s+(?:end|and)\b/g, 'river sand');
@@ -22,11 +25,12 @@ export function tokenize(text) {
   t = t.replace(/[,;\n\r।]+/g, ' | ');
   t = t.replace(/(\d)([a-z])/g, '$1 $2').replace(/([a-z])(\d)/g, '$1 $2');
   t = t.replace(/[^a-z0-9.\s|]/g, ' ');
-  return t
+  const tokens = t
     .split(/\s+/)
     .map((w) => w.replace(/^\.+|\.+$/g, ''))
     .filter(Boolean)
     .map((word, i) => ({ raw: word, c: word === '|' ? '|' : canon(word), i, use: word === '|' ? 'sep' : null }));
+  return attachItemCodes(tokens, hits);
 }
 
 export const isDigitToken = (tk) => Boolean(tk) && /^\d+(\.\d+)?$/.test(tk.raw);

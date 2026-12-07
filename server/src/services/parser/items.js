@@ -1,6 +1,7 @@
 import { canon } from '../fuzzy.js';
 import { markSizes, extractQuantity, inferredQuantity, fallbackQuantity } from './slots.js';
 import { matchProduct } from './entities.js';
+import { productFromCode, quantityNextToCode } from './codes.js';
 
 // Words that join list items: "10 box primer AUR 5 bucket tractor".
 const CONJUNCTIONS = new Set(['aur', 'or', 'and', 'plus', 'tatha', 'evam', 'ani', 'aani', 'ane', 'matrum', 'mattrum', 'marrum', 'mattu', 'haagu', 'also', 'saath', 'sath', 'phir'].map(canon))
@@ -57,14 +58,19 @@ const emptyQty = { value: null, unit: null, confidence: 0 };
  */
 export function extractItems(tokens, numbers, lex, profiles, { knownSizes, vocab, recent }) {
   const items = [];
-  for (const [s, e] of splitSegments(tokens, numbers, lex)) {
+  const segments = splitSegments(tokens, numbers, lex).flatMap((seg) => splitAtCodes(seg, tokens, numbers));
+  for (const [s, e] of segments) {
     const inSeg = (i) => i >= s && i <= e;
     tokens.forEach((t) => { if (!inSeg(t.i) && !t.use) t.use = '_other'; });
     const segNums = numbers.filter((n) => inSeg(n.start) && inSeg(n.end));
+    // An item code ("AP-PRM-1L") names the product exactly; the number beside it is the quantity.
+    const code = tokens.find((t) => inSeg(t.i) && t.use === 'sku');
     const sizes = markSizes(tokens, segNums, knownSizes);
     let q = extractQuantity(tokens, segNums, lex, knownSizes);
+    if (q.value == null && code) q = quantityNextToCode(tokens, segNums, code.i, lex) || q;
     if (q.value == null) q = inferredQuantity(tokens, segNums, lex, vocab) || q;
-    const product = matchProduct(tokens, profiles, { sizes, recentProductIds: recent, stopwords: lex.stopwords });
+    const product = code ? productFromCode(code)
+      : matchProduct(tokens, profiles, { sizes, recentProductIds: recent, stopwords: lex.stopwords });
     if (q.value == null && product.candidates.length) q = fallbackQuantity(tokens, segNums, lex) || q;
     // Not in the catalog? "20 bag river sand" → keep the words as a NEW item for the merchant
     // to confirm; it is added to the catalog on confirmation.
@@ -98,6 +104,26 @@ export function extractItems(tokens, numbers, lex, profiles, { knownSizes, vocab
     } else merged.push(it);
   }
   return merged;
+}
+
+/**
+ * Several item codes in one piece ("10 AP-PRM-1L 2 AP-PRM-4L", "AP-PRM-1L 10 AP-PRM-4L 2"):
+ * one item per code. If a number comes before the first code, quantities lead their codes;
+ * otherwise they follow them.
+ */
+function splitAtCodes([s, e], tokens, numbers) {
+  const codes = tokens.filter((t) => t.i >= s && t.i <= e && t.use === 'sku').map((t) => t.i);
+  if (codes.length < 2) return [[s, e]];
+  const qtyFirst = numbers.some((n) => n.start >= s && n.end < codes[0] && !tokens[n.start].use);
+  const out = [];
+  let cur = s;
+  for (let k = 1; k < codes.length; k += 1) {
+    const cut = qtyFirst ? codes[k - 1] : codes[k] - 1;
+    out.push([cur, cut]);
+    cur = cut + 1;
+  }
+  out.push([cur, e]);
+  return out;
 }
 
 /** Could this word be part of an item's name (not a filler, number, unit, date or verb)? */

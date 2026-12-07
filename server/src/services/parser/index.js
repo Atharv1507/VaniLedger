@@ -21,7 +21,7 @@ export { buildLexicon } from './lexicons/index.js';
 export function parseNote(text, ctx = {}) {
   const language = ctx.language || 'en';
   const lex = buildLexicon(language);
-  const tokens = tokenize(text);
+  const tokens = tokenize(text, { products: ctx.products });
   const profiles = (ctx.products || []).map((p) => productProfile(p, lex));
   const knownSizes = new Set(profiles.flatMap((p) => p.sizes));
 

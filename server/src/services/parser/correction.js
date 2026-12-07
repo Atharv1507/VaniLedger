@@ -3,6 +3,7 @@ import { tokenize } from './normalize.js';
 import { extractNumbers, extractDates, extractQuantity, extractAmounts, detectIntents, markSizes } from './slots.js';
 import { matchCustomer, matchProduct, productProfile, productVocabulary } from './entities.js';
 import { applyConfidenceRules } from './index.js';
+import { productFromCode } from './codes.js';
 
 const FIELD_ORDER = ['qty', 'date', 'amount', 'product', 'customer'];
 
@@ -12,7 +13,7 @@ const FIELD_ORDER = ['qty', 'date', 'amount', 'product', 'customer'];
  */
 export function applyCorrection(draft, text, ctx = {}) {
   const lex = buildLexicon(ctx.language || draft.language || 'en');
-  const tokens = tokenize(text);
+  const tokens = tokenize(text, { products: ctx.products });
   const profiles = (ctx.products || []).map((p) => productProfile(p, lex));
   const knownSizes = new Set(profiles.flatMap((p) => p.sizes));
 
@@ -37,7 +38,9 @@ export function applyCorrection(draft, text, ctx = {}) {
   const freeNumber = () => numbers.find((n) => !tokens[n.start].use || tokens[n.start].use === 'qty' || tokens[n.start].use === 'amount');
 
   // Which item is meant? With several items, naming one ("primer 15 box karo") targets it.
-  const mentioned = matchProduct(tokens, profiles, { sizes, stopwords: lex.stopwords });
+  // "product AP-PRM-4L" / "AP-PRM-4L kar do": an item code names the product exactly.
+  const codeTk = tokens.find((t) => t.use === 'sku');
+  const mentioned = codeTk ? productFromCode(codeTk) : matchProduct(tokens, profiles, { sizes, stopwords: lex.stopwords });
   let idx = 0;
   if (next.items.length > 1) {
     const ids = [mentioned.id, ...mentioned.candidates.map((c) => c.id)].filter(Boolean);

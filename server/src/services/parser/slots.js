@@ -30,6 +30,7 @@ function compoundValue(c, lex) {
 
 function numberValueOf(tokens, i, lex) {
   const tk = tokens[i];
+  if (tk.use === 'sku') return null; // an item code ("AP-PRM-1L") is never a number
   if (isDigitToken(tk)) return { value: parseFloat(tk.raw), digit: true };
   const compound = lex.numbers.has(tk.c) ? null : compoundValue(tk.c, lex);
   if (compound != null) return { value: compound, digit: false, compound: true };
@@ -66,7 +67,7 @@ export function extractNumbers(tokens, lex) {
         i += 1;
         continue;
       }
-      if (lex.multipliers.has(tk.c) && (has || !WEAK_MULTIPLIERS.has(tk.c))) {
+      if (tk.use !== 'sku' && lex.multipliers.has(tk.c) && (has || !WEAK_MULTIPLIERS.has(tk.c))) {
         const mult = lex.multipliers.get(tk.c);
         current = (current || 1) * mult;
         if (mult >= 1000) { total += current; current = 0; }
